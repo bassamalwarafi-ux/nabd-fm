@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الموظفين — نبض إف إم</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E2A47;--coral:#FF5A5F;--gold:#E8B04B;--ivory:#FAF7F2;--line:#e5ddd0;--mute:#5B6770}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--navy);font:15px/1.6 "Noto Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Kufi Arabic";margin:0 0 .5em;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:10px}label>*{margin-top:4px;font-weight:400}
+.btn{min-height:40px;padding:8px 18px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;cursor:pointer;font-family:"Noto Kufi Arabic";font-size:14px}
+.btn.n{background:var(--navy)}.btn.g{background:var(--gold);color:var(--navy)}.btn.o{background:none;border:1.5px solid var(--line);color:var(--navy)}
+.btn:disabled{opacity:.5}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+header b{font-family:"Noto Kufi Arabic";font-size:18px}header .me{margin-inline-start:auto;font-size:14px;opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:6px 14px}
+nav button{border:0;background:none;padding:9px 14px;border-radius:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--navy);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:22px 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.list{display:grid;gap:8px;max-height:72vh;overflow:auto}
+.it{border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:#fff;text-align:start;width:100%}
+.it.on{border-color:var(--coral)}
+.it .t{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.ref{font-family:Montserrat;font-weight:700;direction:ltr;display:inline-block}
+.st{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;background:#eee;font-weight:700}
+.st.s1,.st.s2{background:#fff1d6;color:#7a5410}.st.s3{background:#dbeafe;color:#1e3a8a}.st.s4{background:#ffe1e2;color:#9b1c22}.st.s5{background:#dcfce7;color:#14532d}
+.msg{background:var(--ivory);border-radius:12px;padding:12px;margin:10px 0;white-space:pre-wrap}
+.ev{font-size:13.5px;border-inline-start:3px solid var(--line);padding:2px 10px;margin:6px 0}.ev.pv{border-color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 180px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kp div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kp b{display:block;font-family:Montserrat;font-size:26px}
+.err{color:var(--coral);min-height:20px;font-size:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
+#login{max-width:400px;margin:10vh auto}
+.empty{color:var(--mute);text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div id="login" class="card" hidden>
+ <h2>دخول الموظفين</h2>
+ <p style="color:var(--mute)">للمحررين ونقاط الاتصال في البنوك ومدير المنصة.</p>
+ <form id="lf"><label>البريد<input id="le" type="email" autocomplete="username" dir="ltr" required></label><label>كلمة المرور<input id="lp" type="password" autocomplete="current-password" dir="ltr" required></label><p class="err" id="lerr"></p><button class="btn n" style="width:100%">دخول</button></form>
+</div>
+<div id="app" hidden>
+ <header><b>نبض FM · لوحة الموظفين</b><span class="me" id="me"></span><button class="btn o" style="color:#fff;border-color:#ffffff55" id="out">خروج</button></header>
+ <nav id="nav"></nav>
+ <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+let TOKEN=sessionStorage.getItem('nabd.tok'),ME=null,BANKS=[],META=null;
+const api=async(method,path,body)=>{const r=await fetch(path,{method,headers:{...(TOKEN?{Authorization:'Bearer '+TOKEN}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body!==undefined?JSON.stringify(body):undefined});
+ if(r.status===401&&TOKEN){logout();throw new Error('انتهت الجلسة')}const d=await r.json().catch(()=>null);if(!r.ok)throw new Error(d&&d.error||'خطأ');return d};
+const STG=['جديد','جديد','قيد المراجعة','مُحال للبنك','رد البنك','مغلق'];
+const OUT={resolved:'تم الحل',escalated_cby:'تصعيد للمركزي',unresolved:'دون حل',rejected:'مرفوض'};
+const ROLE={admin:'مدير',editor:'محرر',bank_agent:'نقطة اتصال'};
+
+function logout(){TOKEN=null;sessionStorage.removeItem('nabd.tok');$('#app').hidden=true;$('#login').hidden=false}
+$('#out').addEventListener('click',logout);
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#lerr').textContent='';try{const d=await api('POST','/api/auth/login',{email:$('#le').value,password:$('#lp').value});TOKEN=d.token;sessionStorage.setItem('nabd.tok',TOKEN);start()}catch(err){$('#lerr').textContent=err.message}});
+
+const TABS={
+ tickets:['الطلبات',['admin','editor','bank_agent']],questions:['الأسئلة',['admin','editor','bank_agent']],opinions:['آراء الشارع',['admin','editor']],
+ poll:['الاستطلاع',['admin','editor']],schedule:['الجدول',['admin','editor']],reports:['التقارير',['admin','editor','bank_agent']],
+ people:['البنوك والمستخدمون',['admin']],leads:['طلبات الشراكة',['admin']],audit:['سجل التدقيق',['admin']]};
+let tab='tickets';
+async function start(){
+ try{ME=await api('GET','/api/auth/me')}catch(e){return logout()}
+ [META,BANKS]=await Promise.all([api('GET','/api/meta'),ME.role==='bank_agent'?[]:api('GET','/api/staff/banks')]);
+ $('#login').hidden=true;$('#app').hidden=false;$('#me').textContent=`${ME.name} · ${ROLE[ME.role]}${ME.bank?' · '+ME.bank:''}`;
+ const keys=Object.keys(TABS).filter(k=>TABS[k][1].includes(ME.role));
+ $('#nav').innerHTML=keys.map(k=>`<button data-k="${k}">${TABS[k][0]}</button>`).join('');
+ show(keys.includes(tab)?tab:keys[0]);
+}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+function show(k){tab=k;const mm=$('#main');mm.replaceWith(mm.cloneNode(false));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('#main').innerHTML='<p class="empty">جارٍ التحميل…</p>';VIEWS[k]().catch(e=>$('#main').innerHTML=`<p class="err">${esc(e.message)}</p>`)}
+const bankOpts=(sel)=>BANKS.filter(b=>b.active).map(b=>`<option value="${b.id}"${b.id===sel?' selected':''}>${esc(b.name)}</option>`).join('');
+
+const VIEWS={
+async tickets(){
+ const stage=VIEWS._st??'';
+ const rows=await api('GET','/api/staff/tickets'+(stage!==''?'?stage='+stage:''));
+ $('#main').innerHTML=`<div class="grid"><div class="card"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">الطلبات</h3><select id="stf" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option>${[1,3,4,5].map(s=>`<option value="${s}"${String(s)===String(stage)?' selected':''}>${STG[s]}</option>`).join('')}</select></div>
+  <div class="list" id="tl">${rows.map(t=>`<button class="it" data-r="${esc(t.ref)}"><div class="t"><span class="ref">${esc(t.ref)}</span><span class="st s${t.stage}">${t.stage===5?OUT[t.outcome]||'مغلق':STG[t.stage]}</span></div><b>${esc(t.type)} · ${esc(t.category)}</b><div class="t"><span>${esc(t.governorate)} · ${esc(t.bank||'—')}</span><span>${esc(t.created_at.slice(0,16))}</span></div></button>`).join('')||'<p class="empty">لا توجد طلبات</p>'}</div></div>
+  <div class="card" id="td"><p class="empty">اختر طلباً لعرض تفاصيله</p></div></div>`;
+ $('#stf').addEventListener('change',e=>{VIEWS._st=e.target.value;show('tickets')});
+ $('#tl').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;document.querySelectorAll('#tl .it').forEach(x=>x.classList.toggle('on',x===b));ticket(b.dataset.r)});
+},
+async questions(){
+ if(ME.role==='bank_agent'){
+  const rows=await api('GET','/api/staff/questions');
+  $('#main').innerHTML=`<h2>أسئلة بانتظار ردّكم</h2><p style="color:var(--mute)">الرد يُنشر فوراً في لوحة «البنوك تجيب» باسم جهتكم، ويُقرأ في «ضيف الخدمة». اكتب رداً عاماً دون بيانات أي عميل.</p><div style="display:grid;gap:12px">${rows.map(q=>`<div class="card"><span class="st">${esc(q.category)}</span> <small style="color:var(--mute)">${q.votes} مفيد</small><p style="font-weight:700;margin:8px 0">${esc(q.body)}</p><textarea rows="3" id="a${q.id}" placeholder="الرد الرسمي…"></textarea><button class="btn" style="margin-top:8px" data-ans="${q.id}">نشر الرد</button></div>`).join('')||'<p class="empty">لا توجد أسئلة معلّقة 👍</p>'.replace(' 👍','')}</div>`;
+  $('#main').addEventListener('click',async e=>{const id=e.target.dataset.ans;if(!id)return;try{await api('POST',`/api/staff/questions/${id}/answer`,{answer:$('#a'+id).value});toast('نُشر الرد');show('questions')}catch(err){toast(err.message)}});
+  return;
+ }
+ const st=VIEWS._qs||'pending';const rows=await api('GET','/api/staff/questions?status='+st);
+ $('#main').innerHTML=`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">أسئلة الجمهور</h2><select id="qsf" aria-label="الحالة">${[['pending','بانتظار المراجعة'],['published','منشورة'],['rejected','مرفوضة']].map(x=>`<option value="${x[0]}"${x[0]===st?' selected':''}>${x[1]}</option>`).join('')}</select></div>
+ <div style="display:grid;gap:12px">${rows.map(q=>`<div class="card" data-q="${q.id}"><div class="t" style="display:flex;justify-content:space-between;color:var(--mute);font-size:13px"><span>#${q.id} · ${esc(q.created_at.slice(0,16))}</span><span>${q.votes} مفيد${q.answered?' · مُجاب':''}</span></div>
+  ${st==='pending'?`<label>نص السؤال (يمكن تحريره)<textarea rows="2" class="qb">${esc(q.body)}</textarea></label><div class="row"><label>التصنيف<select class="qc">${META.questionCategories.map(c=>`<option${c===q.category?' selected':''}>${c}</option>`).join('')}</select></label><label>موجّه إلى<select class="qk"><option value="">كل البنوك</option>${bankOpts(q.bank_id)}</select></label></div><div class="row"><button class="btn n" data-act="publish">نشر</button><button class="btn o" data-act="reject">رفض</button></div>`
+  :`<p style="font-weight:700;margin:6px 0">${esc(q.body)}</p><small>${esc(q.category)} · ${esc(q.to)}</small>${st==='published'&&!q.answered?`<textarea rows="2" class="ja" style="margin-top:8px" placeholder="رد مشترك من البنوك المشاركة (اختياري)…"></textarea><button class="btn g" style="margin-top:8px" data-act="joint">نشر رد مشترك</button>`:''}`}</div>`).join('')||'<p class="empty">لا شيء هنا</p>'}</div>`;
+ $('#qsf').addEventListener('change',e=>{VIEWS._qs=e.target.value;show('questions')});
+ $('#main').addEventListener('click',async e=>{const act=e.target.dataset.act;if(!act)return;const c=e.target.closest('[data-q]'),id=c.dataset.q;
+  try{if(act==='joint')await api('POST',`/api/staff/questions/${id}/answer`,{answer:c.querySelector('.ja').value});
+   else await api('POST',`/api/staff/questions/${id}/moderate`,{action:act,body:c.querySelector('.qb').value,category:c.querySelector('.qc').value,bankId:c.querySelector('.qk').value?+c.querySelector('.qk').value:null});
+   toast('تم');show('questions')}catch(err){toast(err.message)}});
+},
+async opinions(){
+ const st=VIEWS._os||'pending';const rows=await api('GET','/api/staff/opinions?status='+st);
+ $('#main').innerHTML=`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">آراء نبض الشارع</h2><select id="osf">${[['pending','بانتظار المراجعة'],['approved','معتمدة'],['aired','بُثّت'],['rejected','مرفوضة']].map(x=>`<option value="${x[0]}"${x[0]===st?' selected':''}>${x[1]}</option>`).join('')}</select></div>
+ <div style="display:grid;gap:10px">${rows.map(o=>`<div class="card" data-o="${o.id}"><small style="color:var(--mute)">#${o.id} · ${esc(o.created_at.slice(0,16))} · ${esc(o.place||'')}</small>${o.body?`<p style="margin:6px 0">${esc(o.body)}</p>`:''}${o.audio_file?`<button class="btn o" data-play="${o.id}">▶ تشغيل التسجيل</button><span id="au${o.id}"></span>`:''}<div class="row" style="margin-top:8px"><button class="btn n" data-s="approved">اعتماد</button><button class="btn g" data-s="aired">بُثّ</button><button class="btn o" data-s="rejected">رفض</button></div></div>`).join('')||'<p class="empty">لا شيء هنا</p>'}</div>`;
+ $('#osf').addEventListener('change',e=>{VIEWS._os=e.target.value;show('opinions')});
+ $('#main').addEventListener('click',async e=>{const p=e.target.dataset.play;if(p){const r=await fetch(`/api/staff/opinions/${p}/audio`,{headers:{Authorization:'Bearer '+TOKEN}});if(!r.ok)return toast('تعذر التحميل');$('#au'+p).innerHTML=`<audio controls autoplay src="${URL.createObjectURL(await r.blob())}"></audio>`;return}
+  const s=e.target.dataset.s;if(!s)return;try{await api('POST',`/api/staff/opinions/${e.target.closest('[data-o]').dataset.o}`,{status:s});toast('تم');show('opinions')}catch(err){toast(err.message)}});
+},
+async poll(){
+ const p=await api('GET','/api/polls/active');
+ $('#main').innerHTML=`<div class="grid"><div class="card"><h3>الاستطلاع الحالي</h3>${p?`<p style="font-weight:700">${esc(p.question)}</p><table>${p.options.map((o,i)=>`<tr><td>${esc(o)}</td><td style="font-family:Montserrat">${p.counts[i]}</td></tr>`).join('')}<tr><th>المجموع</th><th>${p.total}</th></tr></table>`:'<p class="empty">لا يوجد</p>'}</div>
+ <form class="card" id="pf"><h3>سؤال أسبوع جديد</h3><p style="color:var(--mute);font-size:14px">يحل محل الاستطلاع الحالي فور النشر.</p><label>السؤال<input id="pq" required maxlength="200"></label><label>الخيارات (سطر لكل خيار، 2–8)<textarea id="po" rows="6" required></textarea></label><button class="btn">نشر الاستطلاع</button></form></div>`;
+ $('#pf').addEventListener('submit',async e=>{e.preventDefault();try{await api('POST','/api/staff/polls',{question:$('#pq').value,options:$('#po').value.split('\n').map(x=>x.trim()).filter(Boolean)});toast('نُشر');show('poll')}catch(err){toast(err.message)}});
+},
+async schedule(){
+ const rows=await api('GET','/api/schedule');
+ const rowH=p=>`<tr><td><input type="number" step="0.5" min="0" max="24" value="${p.start}" class="s" aria-label="من"></td><td><input type="number" step="0.5" min="0" max="24" value="${p.end}" class="e" aria-label="إلى"></td><td><input value="${esc(p.name)}" class="n" aria-label="البرنامج"></td><td><input value="${esc(p.segments.join('، '))}" class="g" aria-label="الفقرات"></td><td><input value="${esc(p.description)}" class="d" aria-label="الوصف"></td><td><input value="${esc(p.sponsorNote)}" class="sp" aria-label="ملاحظة الرعاية"></td><td><input type="color" value="${p.color}" class="c" style="width:44px;padding:2px" aria-label="اللون"></td><td><button class="btn o" data-del>حذف</button></td></tr>`;
+ $('#main').innerHTML=`<div class="card"><div class="row"><h2 style="margin:0">جدول البث اليومي</h2><button class="btn o" id="addr" style="flex:0 0 auto">+ برنامج</button><button class="btn n" id="savs" style="flex:0 0 auto">حفظ الجدول</button></div><p style="color:var(--mute);font-size:14px">الأوقات بالساعات بتوقيت عدن (13.5 = 1:30 م). الفقرات مفصولة بفاصلة.</p><div class="scroll"><table style="min-width:980px"><thead><tr><th>من</th><th>إلى</th><th>البرنامج</th><th>الفقرات</th><th>الوصف</th><th>ملاحظة الرعاية</th><th>لون</th><th></th></tr></thead><tbody id="sb">${rows.map(rowH).join('')}</tbody></table></div></div>`;
+ $('#addr').addEventListener('click',()=>$('#sb').insertAdjacentHTML('beforeend',rowH({start:20,end:21,name:'',segments:[],description:'',sponsorNote:'',color:'#E8B04B'})));
+ $('#sb').addEventListener('click',e=>{if(e.target.hasAttribute('data-del'))e.target.closest('tr').remove()});
+ $('#savs').addEventListener('click',async()=>{const data=[...$('#sb').rows].map(r=>({start:+r.querySelector('.s').value,end:+r.querySelector('.e').value,name:r.querySelector('.n').value,segments:r.querySelector('.g').value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),description:r.querySelector('.d').value,sponsorNote:r.querySelector('.sp').value,color:r.querySelector('.c').value}));
+  try{await api('PUT','/api/staff/schedule',data);toast('حُفظ الجدول')}catch(err){toast(err.message)}});
+},
+async reports(){
+ const m=VIEWS._m||new Date().toISOString().slice(0,7);const r=await api('GET','/api/reports/monthly?month='+m);
+ const tbl=(rows,k,label)=>`<table><thead><tr><th>${label}</th><th>العدد</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x[k])}</td><td>${esc(x.n)}</td></tr>`).join('')||'<tr><td colspan="2">—</td></tr>'}</tbody></table>`;
+ $('#main').innerHTML=`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">التقرير الشهري ${r.scope==='bank'?'· '+esc(ME.bank):''}</h2><input type="month" id="mm" value="${m}" style="flex:0 0 180px"><button class="btn o" id="cp" style="flex:0 0 auto">نسخ JSON</button></div>
+ <p style="color:var(--mute);font-size:14px">بيانات مجمّعة ومجهّلة؛ الأعداد الأقل من 3 تظهر «&lt;3» لحماية الخصوصية.</p>
+ <div class="kp"><div><b>${r.tickets.tickets||0}</b>طلبات</div><div><b>${r.tickets.closed||0}</b>مغلقة</div><div><b>${r.tickets.resolved||0}</b>محلولة</div><div><b>${r.tickets.resolvedWithin14DaysPct??'—'}${r.tickets.resolvedWithin14DaysPct!=null?'%':''}</b>حُلّت خلال 14 يوماً</div><div><b>${r.tickets.avgBankResponseHours??'—'}</b>متوسط رد البنك (ساعة)</div><div><b>${r.questions.answered||0}/${r.questions.published||0}</b>أسئلة مُجابة</div></div>
+ <div class="grid"><div class="card">${tbl(r.byCategory,'category','الموضوع')}</div><div class="card">${tbl(r.byGovernorate,'governorate','المحافظة')}</div></div>
+ ${r.byBank?`<div class="card" style="margin-top:16px"><h3>حسب الجهة</h3><div class="scroll"><table><thead><tr><th>الجهة</th><th>طلبات</th><th>تم الرد</th><th>متوسط الرد (ساعة)</th></tr></thead><tbody>${r.byBank.map(b=>`<tr><td>${esc(b.bank)}</td><td>${b.n}</td><td>${b.responded||0}</td><td>${b.avgHours??'—'}</td></tr>`).join('')}</tbody></table></div></div>`:''}`;
+ $('#mm').addEventListener('change',e=>{VIEWS._m=e.target.value;show('reports')});
+ $('#cp').addEventListener('click',()=>navigator.clipboard.writeText(JSON.stringify(r,null,2)).then(()=>toast('نُسخ'),()=>toast('تعذر النسخ')));
+},
+async people(){
+ const [users]=await Promise.all([api('GET','/api/staff/users')]);BANKS=await api('GET','/api/staff/banks');
+ $('#main').innerHTML=`<div class="grid"><div class="card"><h3>الجهات المشاركة</h3><table><thead><tr><th>الرمز</th><th>الاسم</th><th>النوع</th></tr></thead><tbody>${BANKS.map(b=>`<tr><td>${esc(b.code)}</td><td>${esc(b.name)}</td><td>${esc(b.kind)}</td></tr>`).join('')}</tbody></table>
+  <form id="bf" style="margin-top:14px"><div class="row"><label>الرمز<input id="bc" required maxlength="20" dir="ltr"></label><label>الاسم<input id="bn" required></label><label>النوع<select id="bk"><option value="bank">بنك</option><option value="wallet">محفظة</option><option value="exchange">صرافة</option><option value="mfi">تمويل أصغر</option></select></label></div><button class="btn n">إضافة جهة</button></form></div>
+ <div class="card"><h3>المستخدمون</h3><div class="scroll"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الدور</th><th>الجهة</th><th></th></tr></thead><tbody>${users.map(u=>`<tr><td>${esc(u.name)}</td><td dir="ltr">${esc(u.email)}</td><td>${ROLE[u.role]}</td><td>${esc(u.bank||'')}</td><td>${u.id===ME.id?'':`<button class="btn o" data-u="${u.id}" data-a="${u.active?0:1}">${u.active?'تعطيل':'تفعيل'}</button>`}</td></tr>`).join('')}</tbody></table></div>
+  <form id="uf" style="margin-top:14px"><div class="row"><label>الاسم<input id="un" required></label><label>البريد<input id="ue" type="email" required dir="ltr"></label></div><div class="row"><label>الدور<select id="ur"><option value="bank_agent">نقطة اتصال بنك</option><option value="editor">محرر</option><option value="admin">مدير</option></select></label><label>الجهة<select id="ub">${bankOpts()}</select></label><label>كلمة مرور مؤقتة (10+)<input id="up" required minlength="10" dir="ltr"></label></div><button class="btn n">إضافة مستخدم</button></form></div></div>`;
+ $('#bf').addEventListener('submit',async e=>{e.preventDefault();try{await api('POST','/api/staff/banks',{code:$('#bc').value,name:$('#bn').value,kind:$('#bk').value});toast('أُضيفت');show('people')}catch(err){toast(err.message)}});
+ $('#uf').addEventListener('submit',async e=>{e.preventDefault();try{await api('POST','/api/staff/users',{name:$('#un').value,email:$('#ue').value,role:$('#ur').value,bankId:+$('#ub').value,password:$('#up').value});toast('أُضيف');show('people')}catch(err){toast(err.message)}});
+ $('#main').addEventListener('click',async e=>{const u=e.target.dataset.u;if(!u)return;try{await api('POST',`/api/staff/users/${u}/active`,{active:e.target.dataset.a==='1'});show('people')}catch(err){toast(err.message)}});
+},
+async leads(){const rows=await api('GET','/api/staff/leads');
+ $('#main').innerHTML=`<div class="card"><h2>طلبات الشراكة والرعاية</h2><div class="scroll"><table><thead><tr><th>التاريخ</th><th>الجهة</th><th>المسؤول</th><th>التواصل</th><th>الباقة</th></tr></thead><tbody>${rows.map(l=>`<tr><td>${esc(l.created_at.slice(0,10))}</td><td>${esc(l.org)}</td><td>${esc(l.contact_name)}</td><td dir="ltr">${esc(l.contact)}</td><td>${esc(l.package)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا طلبات بعد</td></tr>'}</tbody></table></div></div>`},
+async audit(){const rows=await api('GET','/api/staff/audit');
+ $('#main').innerHTML=`<div class="card"><h2>سجل التدقيق</h2><p style="color:var(--mute);font-size:14px">كل إجراء للموظفين مسجّل: من، ماذا، ومتى — لأغراض الامتثال والمراجعة.</p><div class="scroll"><table><thead><tr><th>الوقت</th><th>الموظف</th><th>الإجراء</th><th>العنصر</th></tr></thead><tbody>${rows.map(a=>`<tr><td>${esc(a.created_at)}</td><td>${esc(a.actor||'—')}</td><td>${esc(a.action)}</td><td>${esc(a.entity)} ${esc(a.entity_id||'')}</td></tr>`).join('')}</tbody></table></div></div>`}
+};
+
+async function ticket(ref){
+ const t=await api('GET','/api/staff/tickets/'+encodeURIComponent(ref));const ed=ME.role!=='bank_agent';
+ $('#td').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 class="ref" style="margin:0">${esc(t.ref)}</h3><span class="st s${t.stage}">${t.stage===5?OUT[t.outcome]:STG[t.stage]}</span></div>
+ <p style="margin:6px 0;color:var(--mute);font-size:14px">${esc(t.type)} · ${esc(t.category)} · ${esc(t.governorate)} · الجهة: ${esc(t.bank||'غير محددة')}</p>
+ <div class="msg">${esc(t.message)}</div>
+ <p style="font-size:14px">طريقة الرد: <b>${esc(t.replyChannel)}</b>${t.phone?` · الهاتف: <b dir="ltr">${esc(t.phone)}</b>`:''} · على الهواء: <b>${t.consentAir?'موافق':'لا'}</b></p>
+ <h3 style="font-size:15px;margin-top:14px">السجل</h3>${t.events.map(e=>`<div class="ev${e.public?' pv':''}"><small style="color:var(--mute)">${esc(e.created_at.slice(0,16))}${e.actor?' · '+esc(e.actor):''}${e.public?' · ظاهر للمستمع':' · داخلي'}</small><br>${esc(e.note)}</div>`).join('')}
+ <div id="acts" style="margin-top:14px;display:grid;gap:12px">
+  ${ed&&t.stage<3?`<div class="card" style="background:var(--ivory)"><b>مراجعة وإحالة</b><label>نص الطلب بعد التحرير (احذف أي بيانات حساسة)<textarea id="rm" rows="3">${esc(t.message)}</textarea></label><label>الجهة<select id="rb">${bankOpts(t.bankId)}</select></label><button class="btn n" id="doRef">إحالة لنقطة الاتصال</button></div>`:''}
+  ${!ed&&t.stage===3?`<div class="card" style="background:var(--ivory)"><b>رد الجهة الرسمي</b><p style="font-size:13px;color:var(--mute)">يظهر هذا الرد للمستمع عند تتبع طلبه.</p><textarea id="rr" rows="3"></textarea><button class="btn" id="doResp" style="margin-top:8px">إرسال الرد</button></div>`:''}
+  ${ed&&t.stage>=1&&t.stage<5?`<div class="card" style="background:var(--ivory)"><b>إغلاق الطلب</b><div class="row"><select id="co">${Object.entries(OUT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn g" id="doClose" style="flex:0 0 auto">إغلاق</button></div></div>`:''}
+  <div><label>ملاحظة داخلية<textarea id="nt" rows="2"></textarea></label><button class="btn o" id="doNote">حفظ الملاحظة</button></div>
+ </div>`;
+ const act=async(fn)=>{try{await fn();toast('تم');VIEWS.tickets().then(()=>ticket(ref))}catch(err){toast(err.message)}};
+ $('#doRef')?.addEventListener('click',()=>act(()=>api('POST',`/api/staff/tickets/${ref}/refer`,{bankId:+$('#rb').value,message:$('#rm').value})));
+ $('#doResp')?.addEventListener('click',()=>act(()=>api('POST',`/api/staff/tickets/${ref}/respond`,{response:$('#rr').value})));
+ $('#doClose')?.addEventListener('click',()=>act(()=>api('POST',`/api/staff/tickets/${ref}/close`,{outcome:$('#co').value})));
+ $('#doNote').addEventListener('click',()=>act(()=>api('POST',`/api/staff/tickets/${ref}/note`,{note:$('#nt').value})));
+}
+
+if(TOKEN)start();else $('#login').hidden=false;
+}
+</script>
+</body>
+</html>

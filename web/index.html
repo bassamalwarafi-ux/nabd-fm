@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نبض إف إم — Pulse FM</title>
+<meta name="claude:search" content="Arabic right-to-left website for a financial-awareness FM radio station: an interactive retro radio receiver with tuning dial and live program, a circular day-clock schedule, a studio call-in console for complaints, a chat-style board where banks answer listeners, LED-meter street poll, rights guide, money tools and sponsorship packages. Deep navy, coral pulse line and gold, broadcast-studio look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0E2A47;--coral:#FF5A5F;--gold:#E8B04B;--ivory:#FAF7F2;--deep:#081B30;--mid:#14365a;--line2:#24486f;--bg:light-dark(#FAF7F2,#06162a);--card:light-dark(#fff,#0f2742);--ink:light-dark(#0E2A47,#F3EEE6);--mute:light-dark(#5B6770,#a3b2c1);--line:light-dark(#e7dfd2,#1f3f62);--soft:light-dark(#F1EBE1,#0b2038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:78px}
+h1,h2,h3,h4{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.6vw,52px);font-weight:900;letter-spacing:-.01em}h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em}a{color:inherit}button{cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:88px 0;position:relative}.dark{background:var(--navy);color:#F3EEE6}.deep{background:var(--deep);color:#F3EEE6}
+.lede{color:var(--mute);max-width:60ch;font-size:17.5px}.dark .lede,.deep .lede{color:#b4c2d0}
+.mont{font-family:Montserrat,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 24px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}.btn.navy{background:var(--navy)}.btn.gold{background:var(--gold);color:var(--navy)}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--coral);font-size:15px;margin-bottom:12px}
+.kick::before{content:"";width:28px;height:2px;background:currentColor}
+.demo{font-size:13px;color:var(--mute)}.dark .demo,.deep .demo{color:#8396aa}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:absolute;top:0;inset-inline:0;z-index:40;color:#fff}
+header .wrap{display:flex;align-items:center;gap:18px;height:78px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:"Noto Kufi Arabic";font-size:22px;font-weight:900;display:block;line-height:1}
+.brand small{font-family:Montserrat;letter-spacing:.32em;font-size:9px;font-weight:700;opacity:.7}
+nav.top{display:flex;gap:2px;margin-inline-start:auto}
+nav.top a{text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14.5px;opacity:.85}
+nav.top a:hover{opacity:1;background:rgba(255,255,255,.08)}
+@media(max-width:1060px){nav.top{display:none}}
+.freq{font-family:Montserrat;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+@media(min-width:1061px){.freq{margin-inline-start:0}}
+.freq i{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:blink 1.3s infinite}
+@keyframes blink{50%{opacity:.2}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="نبض إف إم">
+   <svg width="46" height="46" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#FAF7F2" stroke-width="11"><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="58"/></g><circle cx="100" cy="100" r="37" fill="#FAF7F2"/><polyline points="6,103 34,103 38,116 44,103 50,103 54,117 60,103 82,103 88,90 96,125 104,70 110,112 116,98 128,103 138,92 146,100 156,84 166,94 188,62" fill="none" stroke="#FF5A5F" stroke-width="8" stroke-linejoin="round"/><circle cx="188" cy="62" r="9" fill="#FF5A5F"/></svg>
+   <span><b>نبض <span style="color:var(--coral);font-family:Montserrat">FM</span></b><small>PULSE FM</small></span>
+  </a>
+  <nav class="top" aria-label="أقسام">
+   <a href="#schedule">الجدول</a><a href="#voice">صوتك مسموع</a><a href="#banks">البنوك تجيب</a><a href="#street">نبض الشارع</a><a href="#rights">حقوقك</a><a href="#tools">أدوات</a><a href="#partners">الشراكات</a>
+  </nav>
+  <span class="freq"><i></i>FM · عدن</span>
+ </div>
+</header>
+
+<style>
+#top{background:radial-gradient(1200px 700px at 80% 10%,#1b4775 0%,var(--navy) 45%,var(--deep) 100%);color:#F3EEE6;padding:130px 0 0;overflow:hidden}
+.ghostword{position:absolute;inset-inline-start:-2%;top:60px;font-family:"Noto Kufi Arabic";font-weight:900;font-size:clamp(200px,34vw,480px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;position:relative}
+@media(max-width:940px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+#top h1{font-size:clamp(40px,6.4vw,84px);font-weight:900;line-height:1.02;margin-bottom:20px}
+#top h1 span{color:var(--coral);display:block}
+#top .lede{font-size:18.5px;color:#c6d2de}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
+.stat{display:flex;gap:34px;flex-wrap:wrap}
+.stat div{border-inline-start:2px solid var(--gold);padding-inline-start:14px;font-size:14px;color:#a9b9c9}
+.stat b{display:block;font-family:Montserrat;font-weight:800;font-size:30px;color:#fff;line-height:1.1}
+/* radio */
+.radio{position:relative;background:linear-gradient(170deg,#F6F1E8,#E3DACB);border-radius:38px;padding:24px;box-shadow:0 50px 90px -20px rgba(0,0,0,.6),inset 0 -6px 0 rgba(0,0,0,.08),inset 0 2px 0 #fff;color:var(--navy)}
+.radio::before{content:"";position:absolute;top:-46px;inset-inline-end:70px;width:4px;height:60px;background:linear-gradient(#cfc5b4,#8d8473);border-radius:4px;transform:rotate(-18deg);transform-origin:bottom}
+.rtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.rtop .lbl{font-family:Montserrat;font-weight:800;letter-spacing:.3em;font-size:11px;color:#6e6658}
+.lamp{display:flex;align-items:center;gap:8px;font-family:Montserrat;font-weight:800;font-size:12px;letter-spacing:.12em;background:#2a1213;color:#ff8f92;padding:6px 12px;border-radius:8px;box-shadow:0 0 0 2px #00000014}
+.lamp.on{background:var(--coral);color:#fff;box-shadow:0 0 24px rgba(255,90,95,.7)}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px}
+@media(max-width:520px){.rbody{grid-template-columns:minmax(0,1fr)}.grille{display:none}}
+.window{background:linear-gradient(180deg,#0b2139,#0E2A47);border-radius:20px;padding:16px 16px 14px;color:#F3EEE6;box-shadow:inset 0 4px 14px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.window::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.09),transparent 40%);pointer-events:none}
+.np small{font-size:12.5px;color:var(--gold);font-weight:700}
+.np h3{font-size:clamp(22px,3vw,28px);margin:2px 0;font-weight:800}
+.np p{font-size:14px;color:#a9b9c9;margin:0;min-height:44px}
+.scale{position:relative;height:66px;margin-top:14px;border-top:1px solid #29507a}
+.scale .tk{position:absolute;top:0;width:1px;background:#4a7099;height:8px}
+.scale .tk.h{height:14px;background:#8fb0d1}
+.scale .hr{position:absolute;top:16px;transform:translateX(50%);font-family:Montserrat;font-size:10.5px;color:#8fb0d1}
+.scale .pn{position:absolute;top:36px;transform:translateX(50%);font-size:10.5px;white-space:nowrap;color:#6f8eae;font-weight:600}
+.scale .pn.on{color:var(--gold)}
+.needle{position:absolute;top:-6px;bottom:0;width:3px;background:var(--coral);box-shadow:0 0 12px var(--coral);border-radius:3px;transform:translateX(50%);transition:right 1s}
+.grille{border-radius:20px;background:radial-gradient(circle,#0E2A47 1.6px,transparent 2px) 0 0/11px 11px,#d8cfbf;box-shadow:inset 0 3px 8px rgba(0,0,0,.18);display:grid;place-items:center;position:relative}
+.grille svg{width:70%;opacity:.9}
+.grille.on .cone{animation:thump .45s infinite alternate}
+@keyframes thump{to{transform:scale(1.05)}}
+.cone{transform-origin:center;transform-box:fill-box}
+.rctl{display:flex;align-items:center;gap:18px;margin-top:18px}
+.knob{width:74px;height:74px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8a8d,var(--coral) 55%,#c93b40);box-shadow:0 8px 18px rgba(201,59,64,.45),inset 0 -4px 0 rgba(0,0,0,.18);display:grid;place-items:center;flex:none}
+.knob svg{fill:#fff}
+.vol{flex:1}
+.vol label{font-size:12.5px;color:#6e6658;font-weight:700;display:flex;justify-content:space-between}
+.vol input{padding:0;border:0;background:none;accent-color:var(--navy);height:30px}
+.meter{display:flex;gap:3px;height:34px;align-items:flex-end;direction:ltr;width:120px;flex:none}
+.meter i{flex:1;background:#cfc5b4;border-radius:2px;height:10%;transition:height .1s}
+.meter.on i{background:var(--navy)}
+.rnote{font-size:12.5px;color:#7a7263;margin:14px 0 0}
+.ecg{display:block;width:100%;height:150px;margin-top:60px}
+</style>
+<section id="top">
+ <div class="ghostword" aria-hidden="true">نبض</div>
+ <div class="wrap hgrid">
+  <div>
+   <div class="kick" style="color:var(--gold)">أول إذاعة مالية متخصصة في اليمن</div>
+   <h1>كل ريال… <span>له نبض.</span></h1>
+   <p class="lede">اسأل عن مالك، اشتكِ بثقة، وتعلّم حقوقك — والبنوك تردّ عليك على الهواء. إذاعة توعية وشمول مالي تبث من عدن على FM والمنصات الرقمية، يومياً من الثامنة صباحاً حتى الثامنة مساءً.</p>
+   <div class="cta"><a class="btn" href="#voice">اتصل بـ«صوتك مسموع»</a><a class="btn ghost" href="#banks">البنوك تجيب</a></div>
+   <div class="stat">
+    <div><b>12</b>ساعة بث يومي</div>
+    <div><b>9</b>فترات برامجية</div>
+    <div><b>0</b>بيانات شخصية للرعاة</div>
+   </div>
+  </div>
+  <div class="radio" id="live" role="region" aria-label="جهاز البث المباشر">
+   <div class="rtop"><span class="lbl">PULSE · FM RECEIVER</span><span class="lamp" id="lamp">ON AIR</span></div>
+   <div class="rbody">
+    <div class="window">
+     <div class="np"><small id="npTime">--:--</small><h3 id="npName">…</h3><p id="npDesc"></p></div>
+     <div class="scale" id="scale"><div class="needle" id="needle"></div></div>
+    </div>
+    <div class="grille" id="grille"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#0E2A47" stroke-width="5"/><g class="cone"><circle cx="50" cy="50" r="30" fill="none" stroke="#0E2A47" stroke-width="5"/><circle cx="50" cy="50" r="15" fill="#0E2A47"/></g></svg></div>
+   </div>
+   <div class="rctl">
+    <button class="knob" id="playBtn" aria-label="تشغيل البث"><svg width="28" height="28" viewBox="0 0 24 24" id="ico1"><path d="M7 4v16l13-8z"/></svg></button>
+    <div class="vol"><label for="vol"><span>الصوت</span><span id="nxt"></span></label><input type="range" id="vol" min="0" max="100" value="60"></div>
+    <div class="meter" id="meter" aria-hidden="true"></div>
+   </div>
+   <p class="rnote">نسخة تجريبية: الزر يعزف نغمة الهوية الصوتية، ويُربط رابط البث الحي عند تجهيز الخادم.</p>
+  </div>
+ </div>
+ <canvas class="ecg" id="ecg" aria-hidden="true"></canvas>
+</section>
+
+<style>
+.marq{background:var(--coral);color:#fff;overflow:hidden;white-space:nowrap;font-family:"Noto Kufi Arabic";font-weight:700;font-size:17px}
+.marq div{display:inline-block;padding:14px 0;animation:mq 60s linear infinite}
+.marq span{margin:0 22px}.marq span::after{content:"●";margin-inline-start:44px;opacity:.5;font-size:10px;vertical-align:middle}
+@keyframes mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+</style>
+<div class="marq" aria-label="رسائل توعوية"><div id="marq"></div></div>
+
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:20px}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.dial{width:100%;max-width:520px;margin:0 auto;display:block}
+.dial .seg{cursor:pointer;transition:stroke-width .2s,opacity .2s}
+.dial .seg:hover,.dial .seg.sel{stroke-width:46}
+.pd{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.pd .t{font-family:Montserrat;font-weight:800;font-size:15px;color:var(--coral);direction:ltr;text-align:right}
+.pd h3{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin:6px 0 10px}
+.pd .segs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pd .segs span{background:var(--soft);border-radius:999px;padding:4px 14px;font-size:14px}
+.pd .sp{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px;font-size:14px;color:var(--mute);display:flex;gap:10px}
+.pd .sp b{color:var(--gold);flex:none}
+.pd .liveb{position:absolute;top:24px;inset-inline-end:24px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px}
+.pnav{display:flex;gap:8px;margin-top:18px}
+.pnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:20px}
+</style>
+<section id="schedule">
+ <div class="wrap">
+  <div class="kick">جدول البث</div>
+  <h2>يومك على قرص الموجة</h2>
+  <p class="lede">اثنتا عشرة ساعة من 8:00 إلى 20:00 بتوقيت عدن. اضغط أي قطعة من القرص لتعرف البرنامج — المؤشر الأحمر يدل على ما يُبث الآن. الرعاية مُعلنة ومنفصلة عن المحتوى التحريري دائماً.</p>
+  <div class="cgrid">
+   <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="قرص الجدول اليومي"></svg>
+   <div>
+    <div class="pd" id="pd" aria-live="polite"></div>
+    <div class="pnav"><button id="pPrev" aria-label="البرنامج السابق">→</button><button id="pNext" aria-label="البرنامج التالي">←</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#voice{background:var(--deep);color:#F3EEE6;overflow:hidden}
+.console{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;border-radius:30px;overflow:hidden;border:1px solid var(--line2);margin-top:36px;background:#0b2139}
+@media(max-width:920px){.console{grid-template-columns:minmax(0,1fr)}}
+.cside{background:linear-gradient(180deg,#112f50,#0b2139);padding:28px;border-inline-end:1px solid var(--line2)}
+.onair{display:flex;align-items:center;justify-content:center;gap:12px;font-family:Montserrat;font-weight:800;letter-spacing:.22em;font-size:18px;padding:18px;border-radius:16px;background:#2b1214;color:#7d3a3d;margin-bottom:22px;border:1px solid #3b1b1d}
+.onair.on{background:var(--coral);color:#fff;box-shadow:0 0 40px rgba(255,90,95,.5)}
+.lines h4{font-size:14px;color:#8fa2b5;font-weight:700;margin-bottom:10px}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#0b2139;margin-bottom:8px;font-size:14.5px}
+.ln i{width:10px;height:10px;border-radius:50%;background:#3fbf7f}
+.ln.wait i{background:var(--gold);animation:blink 1s infinite}
+.ln small{color:#8fa2b5;font-family:Montserrat;font-size:12px}
+.flow{list-style:none;padding:0;margin:24px 0 0;position:relative}
+.flow::before{content:"";position:absolute;inset-inline-start:15px;top:10px;bottom:10px;width:2px;background:var(--line2)}
+.flow li{display:flex;gap:14px;padding:7px 0;position:relative;font-size:14.5px}
+.flow .d{width:32px;height:32px;border-radius:50%;background:#0b2139;border:2px solid var(--line2);display:grid;place-items:center;font-family:Montserrat;font-weight:700;font-size:13px;flex:none;z-index:1}
+.flow li.done .d{background:var(--coral);border-color:var(--coral)}.flow li.cur .d{border-color:var(--coral);color:var(--coral)}
+.flow b{display:block}.flow small{color:#8fa2b5}
+.cmain{padding:30px}
+.tabs{display:inline-flex;gap:4px;background:#0E2A47;padding:5px;border-radius:999px;margin-bottom:22px}
+.tabs button{border:0;background:none;padding:9px 20px;border-radius:999px;font-weight:700;min-height:42px;color:#b4c2d0}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--navy)}
+.cmain input,.cmain select,.cmain textarea{background:#0E2A47;border-color:var(--line2);color:#fff}
+.cmain ::placeholder{color:#6f87a0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:14.5px;margin-bottom:14px}
+label>input,label>select,label>textarea{margin-top:6px;font-weight:400}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.types button{border:1.5px solid var(--line2);background:none;color:#dfe7ef;border-radius:14px;padding:10px 16px;min-height:44px;font-weight:600}
+.types button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:#c6d2de}
+.check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--coral)}
+.ok{background:#123524;color:#c8f0d6;border-radius:16px;padding:18px;font-size:15px}
+.ticket{font-family:Montserrat;font-weight:800;font-size:26px;color:var(--gold);direction:ltr;display:inline-block;letter-spacing:.04em}
+.err{color:#ff9a9d;font-size:14px;min-height:22px}
+</style>
+<section id="voice">
+ <div class="wrap">
+  <div class="kick">يومياً 11:00 – 13:00</div>
+  <h2>صوتك مسموع — الخط مفتوح</h2>
+  <p class="lede">شكوى أو استفسار عن أي بنك أو محفظة أو صرافة؟ نحوّله لنقطة الاتصال المخوّلة لدى الجهة المعنية ونتابع الرد معك — على الهواء بموافقتك فقط، ودون ذكر اسمك.</p>
+  <div class="console">
+   <div class="cside">
+    <div class="onair" id="onair">ON AIR</div>
+    <div class="lines">
+     <h4>خطوط الاستوديو الآن</h4>
+     <div id="lines"></div>
+     <p class="demo" style="margin:6px 0 0">محاكاة لطابور المكالمات · المتصلون مجهّلون</p>
+    </div>
+    <ol class="flow" id="flow"></ol>
+   </div>
+   <div class="cmain">
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="new">طلب جديد</button><button role="tab" aria-selected="false" data-t="track">تتبّع طلبي</button></div>
+    <form id="vForm" data-p="new" novalidate>
+     <div class="types" id="types" role="radiogroup" aria-label="نوع الطلب"></div>
+     <div class="row">
+      <label>الموضوع<select id="fCat"><option>المحافظ الإلكترونية</option><option>الحوالات</option><option>الحسابات والرسوم</option><option>الصراف الآلي والبطاقات</option><option>التمويل والقروض</option><option>خدمة العملاء والتأخير</option><option>أخرى</option></select></label>
+      <label>المحافظة<select id="fGov"><option>عدن</option><option>لحج</option><option>أبين</option><option>الضالع</option><option>تعز</option><option>حضرموت</option><option>شبوة</option><option>المهرة</option><option>مأرب</option><option>أخرى</option></select></label>
+     </div>
+     <label>البنك أو المؤسسة المالية<input id="fBank" placeholder="اسم البنك أو المحفظة أو شركة الصرافة" autocomplete="off"></label>
+     <label>احكِ لنا ما حدث<textarea id="fMsg" rows="4" placeholder="ماذا حدث؟ متى؟ وهل تواصلت مع الجهة قبلنا؟ لا تكتب رقم حساب أو بطاقة أو كلمة مرور."></textarea></label>
+     <div class="row">
+      <label>رقم للتواصل (اختياري)<input id="fPhone" inputmode="tel" placeholder="7xxxxxxxx" dir="ltr"></label>
+      <label>طريقة الرد<select id="fCh"><option>على الهواء دون ذكر اسمي</option><option>اتصال من الجهة المعنية</option><option>رسالة نصية بالرقم المرجعي</option></select></label>
+     </div>
+     <label class="check"><input type="checkbox" id="fAir">أوافق على مناقشة حالتي على الهواء بشكل مُجهّل.</label>
+     <label class="check"><input type="checkbox" id="fShare">أوافق على مشاركة طلبي مع نقطة الاتصال المخوّلة لدى الجهة المعنية فقط لمعالجته.</label>
+     <p class="err" id="fErr" role="alert"></p>
+     <button class="btn" type="submit">أرسل للاستوديو</button>
+    </form>
+    <div data-p="track" hidden>
+     <div class="row"><label>الرقم المرجعي<input id="tkIn" dir="ltr" placeholder="NBD-26-1042"></label><label>الرمز السري (PIN)<input id="tkPin" dir="ltr" inputmode="numeric" maxlength="6" placeholder="••••••"></label></div>
+     <button class="btn gold" id="tkGo" type="button">تتبّع</button>
+     <p class="demo" style="margin-top:10px">جرّب الرقم التجريبي NBD-26-1042 والرمز 104200</p>
+     <div id="tkOut"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.bgrid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:40px;margin-top:20px;align-items:start}
+@media(max-width:960px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.board{position:sticky;top:20px}
+@media(max-width:960px){.board{position:static}}
+.bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.bk div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.bk b{display:block;font-family:Montserrat;font-weight:800;font-size:34px;line-height:1}
+.bk span{font-size:13.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;min-height:42px;font-weight:600}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.thread{background:var(--soft);border-radius:30px;padding:22px;display:grid;gap:22px;max-height:860px;overflow:auto}
+.conv{display:grid;gap:8px}
+.bub{max-width:88%;padding:14px 18px;border-radius:22px;font-size:15.5px;position:relative}
+.bub.q{background:var(--card);border:1px solid var(--line);justify-self:start;border-start-start-radius:6px}
+.bub.a{background:var(--navy);color:#F3EEE6;justify-self:end;border-start-end-radius:6px}
+.bub.p{background:transparent;border:1.5px dashed var(--gold);color:var(--mute);justify-self:end;font-size:14px}
+.bub .who{display:flex;gap:8px;align-items:center;font-size:12.5px;margin-bottom:6px;color:var(--mute);flex-wrap:wrap}
+.bub.a .who{color:#a9b9c9}.bub.a .who b{color:var(--gold)}
+.badge{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--coral);color:#fff;font-size:11px}
+.cfoot{display:flex;justify-content:flex-start;gap:10px;font-size:13px;color:var(--mute);align-items:center}
+.up{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;min-height:36px;font-size:13px}
+.up.on{background:var(--coral);color:#fff;border-color:var(--coral)}
+.ask{display:flex;gap:8px;margin-top:4px}
+.ask input{flex:1}
+.portal{margin-top:28px;background:var(--navy);color:#F3EEE6;border-radius:24px;padding:22px}
+.portal select,.portal textarea{background:#0b2139;border-color:var(--line2);color:#fff}
+.portal .tag{font-size:12px;background:var(--gold);color:var(--navy);font-weight:700;border-radius:999px;padding:3px 12px}
+</style>
+<section id="banks">
+ <div class="wrap">
+  <div class="bgrid">
+   <div class="board">
+    <div class="kick">لوحة عامة</div>
+    <h2>البنوك تجيب</h2>
+    <p class="lede">أسئلة الجمهور العامة تُوجَّه لنقاط الاتصال الرسمية في البنوك المشاركة، والرد يُنشر هنا ويُقرأ في «ضيف الخدمة». الحالات الشخصية تبقى سرية في «صوتك مسموع».</p>
+    <div class="bk">
+     <div><b id="kQ">0</b><span>سؤال هذا الشهر</span></div>
+     <div><b id="kA" style="color:var(--coral)">0%</b><span>نسبة الرد الرسمي</span></div>
+     <div><b style="color:var(--gold)">31<small style="font-size:16px"> س</small></b><span>متوسط زمن الرد</span></div>
+     <div><b>6</b><span>جهات مشاركة</span></div>
+    </div>
+    <div class="chips" id="qf"></div>
+    <form class="ask" id="askForm" style="margin-top:20px"><input id="aQ" placeholder="اطرح سؤالاً عاماً للبنوك…" aria-label="سؤالك"><button class="btn">نشر</button></form>
+    <p class="demo" style="margin-top:10px">أسئلة وردود ومؤشرات توضيحية؛ «بنك مشارك (أ، ب…)» تُستبدل بأسماء الجهات الموقّعة.</p>
+   </div>
+   <div>
+    <div class="thread" id="thread"></div>
+    <div class="portal">
+     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">بوابة نقطة الاتصال البنكية</h3><span class="tag">معاينة · للبنوك فقط</span></div>
+     <p style="font-size:14.5px;color:#b4c2d0;margin:8px 0 14px">هكذا يرد موظف البنك المخوّل على الأسئلة المعلّقة، فيظهر رده فوراً في المحادثة أعلاه.</p>
+     <div id="portal"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#street{background:var(--gold);color:var(--navy)}
+#street .lede{color:#4a3a14}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;margin-top:30px}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.pollbox{background:var(--navy);color:#F3EEE6;border-radius:30px;padding:30px}
+.pollbox h3{font-size:clamp(22px,2.8vw,30px);font-weight:900;margin-bottom:20px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:6px 12px;width:100%;text-align:start;border:0;background:none;color:inherit;padding:10px 0;align-items:center}
+.opt .lb{font-weight:700;font-size:15.5px}
+.opt .pc{font-family:Montserrat;font-weight:800;text-align:end;color:var(--gold)}
+.opt .led{grid-column:1/-1;height:16px;border-radius:4px;background:repeating-linear-gradient(90deg,#1d3f63 0 10px,transparent 10px 13px);position:relative;overflow:hidden}
+.opt .led i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:repeating-linear-gradient(90deg,var(--coral) 0 10px,transparent 10px 13px);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.opt.mine .lb::after{content:" ← صوتك";color:var(--coral);font-size:13px}
+.opt:not(:disabled):hover .led{outline:2px solid var(--gold)}
+.wallbox{background:#FAF7F2;border-radius:30px;padding:26px;color:var(--navy)}
+.wall{display:grid;gap:10px;max-height:330px;overflow:auto;margin-top:14px}
+.say{background:#fff;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:15px;box-shadow:0 2px 0 #e7dfd2}
+.say small{display:block;color:#5B6770;font-size:12.5px}
+.wallbox input{background:#fff;border-color:#e2d8c6;color:var(--navy)}
+.drop{display:flex;align-items:center;gap:12px;border:2px dashed #d9cbb1;border-radius:18px;padding:14px;margin-top:14px;font-size:14.5px;cursor:pointer;color:#5B6770}
+.drop input{display:none}
+.drop .mic{width:44px;height:44px;border-radius:50%;background:var(--coral);display:grid;place-items:center;flex:none}
+</style>
+<section id="street">
+ <div class="wrap">
+  <div class="kick" style="color:var(--navy)">سؤال الأسبوع · من الميدان 16:00</div>
+  <h2>نبض الشارع</h2>
+  <p class="lede">صوّت، اكتب رأيك، أو أرسل تسجيلاً قصيراً — وأقوى الآراء تُبث مساءً في «أقوى ما سمعنا».</p>
+  <div class="sgrid">
+   <div class="pollbox">
+    <h3>ما أكثر ما يمنعك من استخدام المحفظة الإلكترونية؟</h3>
+    <div id="poll"></div>
+    <p class="demo" id="pollN" style="margin-top:14px"></p>
+   </div>
+   <div class="wallbox">
+    <h3>جدار الآراء</h3>
+    <form id="sayForm" style="display:flex;gap:8px"><input id="sayIn" placeholder="رأيك في سطر واحد…" maxlength="160" aria-label="رأيك"><button class="btn navy">أرسل</button></form>
+    <div class="wall" id="wall"></div>
+    <label class="drop" id="drop"><input type="file" accept="audio/*" id="audIn"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-2.1A7 7 0 0019 12z"/></svg></span><span>أرفق تسجيلاً صوتياً (حتى دقيقة) ليُبث في نبض الشارع</span></label>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.rights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line)}
+@media(max-width:900px){.rights{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.rights{grid-template-columns:minmax(0,1fr)}}
+.rt{padding:28px 24px;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);transition:background .2s}
+.rt:hover{background:var(--card)}
+.rt svg{margin-bottom:14px}
+.rt h3{font-size:20px}
+.rt p{color:var(--mute);font-size:15px;margin:0}
+.sig{margin-top:56px;background:var(--navy);color:#F3EEE6;border-radius:30px;padding:34px 28px;position:relative;overflow:hidden}
+.sig h3{font-size:24px}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.track::before{content:"";position:absolute;top:27px;inset-inline:12%;height:2px;background:repeating-linear-gradient(90deg,#3a6390 0 8px,transparent 8px 14px)}
+.track .pulse{position:absolute;top:21px;width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:0 0 16px var(--coral);animation:run 5s linear infinite}
+@keyframes run{from{right:12%}to{right:86%}}
+.track div{text-align:center;position:relative}
+.track .n{width:56px;height:56px;border-radius:50%;background:#0b2139;border:2px solid var(--gold);display:grid;place-items:center;margin:0 auto 12px;font-family:Montserrat;font-weight:800;color:var(--gold);font-size:20px}
+.track h4{font-size:16px;margin:0 0 4px}.track p{font-size:14px;color:#a9b9c9;margin:0}
+@media(max-width:760px){.track{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.track::before,.track .pulse{display:none}}
+.laws{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:800px){.laws{grid-template-columns:minmax(0,1fr)}}
+.laws details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.laws summary{cursor:pointer;font-weight:700;font-family:"Noto Kufi Arabic";font-size:15px}
+.laws summary span{display:block;font-family:Montserrat;color:var(--coral);font-size:12.5px;font-weight:700}
+.laws p{margin:10px 0 0;color:var(--mute);font-size:15px}
+</style>
+<section id="rights">
+ <div class="wrap">
+  <div class="kick">ببساطة</div>
+  <h2>حقوقك المالية، بصوت مسموع</h2>
+  <p class="lede">ما يحق لك لدى أي بنك أو محفظة أو شركة صرافة مرخّصة، مستنداً إلى روح التعليمات التنظيمية لحماية المستهلك المالي الصادرة عن البنك المركزي اليمني في أغسطس 2023.</p>
+  <div class="rights" id="rgrid"></div>
+  <div class="sig">
+   <h3>مسار الشكوى: من الشباك إلى البنك المركزي</h3>
+   <div class="track"><span class="pulse"></span>
+    <div><span class="n">1</span><h4>الجهة أولاً</h4><p>شكوى مكتوبة ورقم مرجعي</p></div>
+    <div><span class="n">2</span><h4>المهلة</h4><p>انتظر الرد خلال المدة المعلنة</p></div>
+    <div><span class="n">3</span><h4>صوتك مسموع</h4><p>نتابع مع نقطة الاتصال المخوّلة</p></div>
+    <div><span class="n">4</span><h4>البنك المركزي</h4><p>إدارة حماية العملاء</p></div>
+   </div>
+  </div>
+  <div class="laws">
+   <details><summary><span>CBY · 2023</span>التعليمات التنظيمية لحماية المستهلك المالي</summary><p>الإطار الأساسي للإذاعة؛ وتُلزم المادة (4) مقدمي الخدمات المالية بالتثقيف والتوعية بلغة بسيطة، واستهداف الفئات المختلفة، والتعريف بآليات التظلم.</p></details>
+   <details><summary><span>قانون 14 / 2000</span>قانون البنك المركزي اليمني</summary><p>يمنح البنك المركزي صلاحية الرقابة وإصدار التعليمات التنظيمية، ومنه صدرت تعليمات حماية المستهلك.</p></details>
+   <details><summary><span>قانون 38 / 1998</span>قانون البنوك</summary><p>ينظّم الترخيص والعمل المصرفي؛ نستخدمه لتعريف المستمع بالفرق بين الجهة المرخّصة وغير المرخّصة.</p></details>
+   <details><summary><span>قانون 40 / 2006</span>أنظمة الدفع والعمليات المالية والمصرفية الإلكترونية</summary><p>أساس الصراف الآلي ونقاط البيع والبطاقات والتحويلات الإلكترونية؛ مرجع «أمان بمحفظتك» و«دكان عدن».</p></details>
+   <details><summary><span>قانون 19 / 1995 · مكافحة غسل الأموال</span>الصرافة والحوالات واعرف عميلك</summary><p>مرجع التوعية بالحوالات عبر القنوات المرخّصة فقط، وسبب طلب وثائق التعريف.</p></details>
+   <details><summary><span>تنبيه</span>طبيعة هذه الملخصات</summary><p>تبسيط للتوعية العامة وليس استشارة قانونية؛ يراجعها مستشار قانوني قبل الإطلاق.</p></details>
+  </div>
+ </div>
+</section>
+
+<style>
+#tools{background:var(--soft)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1fr);gap:20px;margin-top:34px;align-items:start}
+@media(max-width:1000px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.tl{background:var(--card);border-radius:28px;padding:26px;border:1px solid var(--line)}
+.donut{display:flex;gap:20px;align-items:center;margin:8px 0 14px}
+.donut svg{width:132px;flex:none}
+.lg div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}
+.lg b{font-family:Montserrat}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.phone{background:#0E2A47;border-radius:36px;padding:14px;box-shadow:0 30px 50px -20px rgba(14,42,71,.6)}
+.screen{background:#FAF7F2;border-radius:26px;padding:18px 14px;color:var(--navy);min-height:400px;display:flex;flex-direction:column}
+.screen .bar{display:flex;justify-content:space-between;font-family:Montserrat;font-size:11px;font-weight:700;color:#5B6770;margin-bottom:10px}
+.screen .from{text-align:center;font-size:12.5px;color:#5B6770;margin-bottom:10px}
+.sms{background:#e7e1d6;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:14.5px;max-width:92%}
+.verdict{margin-top:auto;font-size:14px;min-height:64px;padding-top:10px}
+.qb{display:flex;gap:8px;margin-top:10px}.qb .btn{flex:1;min-height:44px;padding:8px}
+.gl input{margin-bottom:12px}
+.gl dl{max-height:360px;overflow:auto;margin:0}
+.gl dt{font-weight:800;font-family:"Noto Kufi Arabic";font-size:15.5px;margin-top:12px;color:var(--coral)}
+.gl dd{margin:2px 0 0;font-size:14.5px;color:var(--mute)}
+</style>
+<section id="tools">
+ <div class="wrap">
+  <div class="kick">فلوسك بوعي</div>
+  <h2>أدوات تُسمع وتُجرَّب</h2>
+  <p class="lede">كل أداة لها فقرة على الهواء: ميزانية الأسرة، كاشف رسائل الاحتيال، ومصطلح على السريع.</p>
+  <div class="tgrid">
+   <div class="tl">
+    <h3>ميزانيتي الشهرية</h3>
+    <div class="row"><label>الدخل الشهري (ريال)<input id="bInc" type="number" inputmode="numeric" value="250000" min="0"></label><label>أفراد الأسرة<input id="bFam" type="number" inputmode="numeric" value="5" min="1" max="20"></label></div>
+    <div class="donut"><svg viewBox="0 0 42 42" id="donut"></svg><div class="lg" id="bLeg" style="flex:1"></div></div>
+    <p class="demo">قاعدة 60/25/15 مقترحة: أساسيات، التزامات، ادخار وطوارئ.</p>
+   </div>
+   <div class="phone">
+    <div class="screen">
+     <div class="bar"><span>9:41</span><span>نبض · كاشف الاحتيال</span></div>
+     <div class="from">رسالة جديدة · <span id="fqFrom"></span></div>
+     <div class="sms" id="fqMsg"></div>
+     <div class="verdict" id="fqRes"></div>
+     <div class="qb"><button class="btn navy" data-a="1">حقيقية</button><button class="btn" data-a="0">احتيال</button></div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13.5px"><span>النتيجة <b class="mont" id="fqScore">0/0</b></span><button class="up" id="fqNext">الرسالة التالية</button></div>
+    </div>
+   </div>
+   <div class="tl gl">
+    <h3>مصطلح على السريع</h3>
+    <input id="glIn" placeholder="ابحث: محفظة، حوالة، مرابحة…" aria-label="بحث في المصطلحات">
+    <dl id="glList"></dl>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#programs{background:var(--navy);color:#F3EEE6;overflow:hidden}
+.phead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:1.5px solid #3a6390;background:none;color:#fff;font-size:20px}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 0 10px;scrollbar-width:none}
+.tape{flex:0 0 min(300px,82vw);scroll-snap-align:start;background:#F6F1E8;color:var(--navy);border-radius:22px;padding:16px;position:relative}
+.tape .lbl{background:var(--c);border-radius:12px;padding:16px;color:#fff;min-height:130px}
+.tape .lbl small{font-size:12.5px;opacity:.85;font-weight:700}
+.tape .lbl h4{font-size:22px;font-weight:900;margin:4px 0 0}
+.reels{display:flex;justify-content:center;gap:46px;margin:14px 0 12px}
+.reels i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#F6F1E8 6px,#0E2A47 7px 12px,#cfc5b4 13px);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tape p{font-size:14.5px;margin:0 0 8px;color:#3b4a57}
+.tape .sdg{font-family:Montserrat;font-size:12px;font-weight:700;color:var(--coral)}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:50px;border-top:1px solid var(--line2)}
+@media(max-width:900px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.days div{padding:20px 14px;border-inline-start:1px solid var(--line2)}
+.days b{display:block;font-family:Montserrat;font-size:30px;font-weight:800;color:var(--gold);line-height:1}
+.days small{font-size:13px;color:#a9b9c9}
+.days span{display:block;font-size:14.5px;margin-top:8px}
+</style>
+<section id="programs">
+ <div class="wrap">
+  <div class="phead">
+   <div><div class="kick" style="color:var(--gold)">مقترحات إضافية</div><h2>شرائط جديدة على الرف</h2><p class="lede">برامج نقترح إضافتها لتصل التوعية للنساء والريف والشباب وأصحاب المشاريع الصغيرة، متوائمة مع أولويات البنك المركزي وأهداف التنمية المستدامة.</p></div>
+   <div class="arrows"><button id="cPrev" aria-label="السابق">→</button><button id="cNext" aria-label="التالي">←</button></div>
+  </div>
+  <div class="car" id="car" tabindex="0" aria-label="البرامج المقترحة"></div>
+  <h3 style="margin-top:50px">مواسم توعوية على مدار العام</h3>
+  <div class="days" id="days"></div>
+ </div>
+</section>
+
+<style>
+.igrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;margin-top:34px;align-items:center}
+@media(max-width:900px){.igrid{grid-template-columns:minmax(0,1fr)}}
+.tg{display:grid;gap:18px}
+.tg .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:end}
+.tg .r span{font-size:15px}
+.tg .r b{font-family:Montserrat;font-weight:800;font-size:22px}
+.tg .r .bar{grid-column:1/-1;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.tg .r .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--coral))}
+.sdgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sdgs div{aspect-ratio:1;border-radius:16px;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1.3}
+.sdgs b{font-family:Montserrat;font-size:28px;font-weight:800;line-height:1}
+@media(max-width:520px){.sdgs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.big{font-family:Montserrat;font-weight:800;font-size:clamp(64px,9vw,120px);color:var(--coral);line-height:.9}
+</style>
+<section id="impact">
+ <div class="wrap">
+  <div class="kick">الأثر</div>
+  <h2>ما نقيسه، ونبلّغ عنه شهرياً</h2>
+  <p class="lede">تقارير مجمّعة ومجهّلة للرعاة والجهات الداعمة، دون أي بيانات شخصية. الأرقام مستهدفات مقترحة للسنة الأولى، وليست نتائج.</p>
+  <div class="igrid">
+   <div class="tg" id="targets"></div>
+   <div>
+    <div class="big">≥70%</div>
+    <p style="font-size:17px;margin:12px 0 26px">من الشكاوى المحالة عبر «صوتك مسموع» تُغلق برد رسمي خلال 14 يوماً — مستهدف.</p>
+    <div class="sdgs">
+     <div style="background:#E5243B"><b>1</b>لا فقر</div><div style="background:#FF3A21"><b>5</b>المساواة بين الجنسين</div><div style="background:#A21942"><b>8</b>العمل اللائق والنمو</div><div style="background:#DD1367"><b>10</b>الحد من عدم المساواة</div><div style="background:#00689D"><b>16</b>مؤسسات قوية</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#partners{background:var(--soft)}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+@media(max-width:1000px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.pk{grid-template-columns:minmax(0,1fr)}}
+.pkg{background:var(--card);border-radius:26px;padding:26px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.pkg.top{background:var(--navy);color:#fff;border:0;transform:translateY(-12px);box-shadow:0 30px 50px -20px rgba(14,42,71,.6)}
+.pkg .n{font-family:Montserrat;font-size:56px;font-weight:800;color:var(--coral);line-height:1;margin:10px 0 2px}
+.pkg .u{font-size:13.5px;color:var(--mute)}.pkg.top .u,.pkg.top li{color:#c3cfdb}
+.pkg ul{padding:0;margin:18px 0;list-style:none;font-size:14.5px;flex:1}
+.pkg li{padding:7px 0;border-top:1px solid var(--line);color:var(--mute)}.pkg.top li{border-color:var(--line2)}
+.rules{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.rules span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14.5px}
+.rules b{color:var(--coral)}
+.mdl{position:fixed;inset:0;background:rgba(6,22,42,.7);display:none;place-items:center;z-index:90;padding:16px}
+.mdl.on{display:grid}
+.mdl form{background:var(--card);border-radius:26px;padding:26px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.ok2{background:#e9f6ee;color:#14532d;border-radius:14px;padding:14px;margin-bottom:12px}
+</style>
+<section id="partners">
+ <div class="wrap">
+  <div class="kick">الرعاية</div>
+  <h2>باقات الشراكة</h2>
+  <p class="lede">رعاية سنوية للبنوك والمؤسسات المالية بإعلان مدته 30 ثانية، مع ضوابط تحريرية تحمي ثقة الجمهور. القيمة الشهرية تُحدّد بعد اعتماد كلفة الإنتاج والتغطية، ولا نضمن أرقام استماع قبل القياس.</p>
+  <div class="pk" id="pk"></div>
+  <div class="rules">
+   <span><b>الفصل التام</b> بين التوعية والإعلان</span><span><b>لا تأثير</b> للراعي على الشكاوى</span><span><b>لا حصرية</b> في «صوتك مسموع»</span><span><b>بيانات مجهّلة</b> فقط في التقارير</span><span><b>القرار التحريري</b> للإذاعة</span>
+  </div>
+ </div>
+</section>
+<div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlT">
+ <form id="mdlF">
+  <h3 id="mdlT">طلب شراكة</h3>
+  <label>الجهة<input id="mOrg" required></label>
+  <label>اسم المسؤول وصفته<input id="mName" required></label>
+  <label>البريد أو الهاتف<input id="mCt" required dir="ltr"></label>
+  <label>الباقة أو مجال الاهتمام<select id="mPk"></select></label>
+  <div id="mOut"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" id="mX">إغلاق</button><button class="btn">إرسال</button></div>
+ </form>
+</div>
+
+<style>
+#support{background:#FAF7F2;color:var(--navy);padding:70px 0;border-top:6px solid var(--coral)}
+:root[data-theme=dark] #support{background:#F3EEE6}
+.sup{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch}
+@media(max-width:900px){.sup{grid-template-columns:minmax(0,1fr)}}
+.sup>div{padding:24px 30px;border-inline-start:1px solid #e2d8c6}
+.sup>div:first-child{border:0;padding-inline-start:0}
+@media(max-width:900px){.sup>div{border-inline-start:0;border-top:1px solid #e2d8c6;padding-inline:0}.sup>div:first-child{border:0}}
+.sup h2{font-size:clamp(28px,3.6vw,40px)}
+.org{display:flex;flex-direction:column;gap:10px;height:100%}
+.org .en{font-family:Montserrat;font-weight:800;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:.02em}
+.org .ar{font-family:"Noto Kufi Arabic";font-weight:800;font-size:20px;line-height:1.3}
+.org p{font-size:15px;color:#4f5b65;margin:0}
+.org .tag{align-self:flex-start;font-size:12.5px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:3px 12px}
+.org.u .en{color:#0468B1}.org.c .en{color:var(--navy)}
+.org .btn{align-self:flex-start;margin-top:auto}
+</style>
+<section id="support" aria-labelledby="supT">
+ <div class="wrap sup">
+  <div>
+   <div class="kick">الداعمون</div>
+   <h2 id="supT">بدعم من</h2>
+   <p style="color:#4f5b65;font-size:16px">نبض إف إم مبادرة إعلامية للشمول المالي تتكامل مع جهود البنك المركزي اليمني وبرنامج الأمم المتحدة الإنمائي في بناء بنية مالية رقمية شاملة، وتمكين النساء والفئات الأقل وصولاً.</p>
+   <p class="demo" style="color:#6b7680">الشراكة قيد التقديم والاعتماد.</p>
+  </div>
+  <div class="org u">
+   <span class="en">UNDP</span>
+   <span class="ar">برنامج الأمم المتحدة الإنمائي — اليمن</span>
+   <p>الذراع الإعلامية المقترحة لمكوّنات التثقيف المالي والرقمي، خصوصاً برامج التثقيف المالي الموجهة للنساء، والتعريف بأنظمة الدفع الرقمية الجديدة وآليات التظلم.</p>
+  </div>
+  <div class="org c">
+   <span class="en">CBY</span>
+   <span class="ar">البنك المركزي اليمني — المركز الرئيسي، عدن</span>
+   <p>تطبيق المادة (4) من التعليمات التنظيمية لحماية المستهلك المالي: توعية مستمرة بلغة بسيطة، وصوت للجمهور، وجسر بين العملاء وإدارة حماية العملاء.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#b4c2d0;padding:60px 0 30px;font-size:14.5px}
+.fg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:30px}
+@media(max-width:860px){.fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+footer h4{color:#fff;font-size:15px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer .slogan{font-family:"Noto Kufi Arabic";font-weight:900;font-size:clamp(34px,5vw,60px);color:#fff;line-height:1.05;margin-bottom:14px}
+footer .slogan span{color:var(--coral)}
+footer details{margin-top:34px;background:#0b2139;border-radius:18px;padding:16px 20px}
+footer summary{cursor:pointer;color:#fff;font-weight:700}
+footer pre{direction:ltr;text-align:left;font-size:12.5px;color:#9fd0ff;white-space:pre-wrap;margin:10px 0 0}
+.pbar{position:fixed;bottom:12px;inset-inline:12px;z-index:60;background:rgba(14,42,71,.94);backdrop-filter:blur(10px);color:#fff;border:1px solid var(--line2);border-radius:20px;display:flex;align-items:center;gap:14px;padding:8px 14px;max-width:760px;margin:0 auto}
+.pbar .knob{width:46px;height:46px}
+.pbar .t{flex:1;line-height:1.3}.pbar .t b{display:block;font-family:"Noto Kufi Arabic";font-size:15px}.pbar .t span{font-size:12.5px;color:#a9b9c9}
+.pbar .ecg2{width:110px;height:34px;flex:none}
+@media(max-width:520px){.pbar .ecg2{display:none}}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;z-index:95;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div>
+    <div class="slogan">صوتك في<br><span>عالم المال.</span></div>
+    <p>إذاعة توعية مالية متخصصة تبث من عدن على FM والمنصات الرقمية. التشغيل والإدارة: مرساة لاين للخدمات — عدن، المنصورة · info@mersahline.com</p>
+   </div>
+   <div><h4>استمع</h4><a href="#live">البث المباشر</a><a href="#schedule">الجدول</a><a href="#programs">البرامج المقترحة</a></div>
+   <div><h4>شارك</h4><a href="#voice">صوتك مسموع</a><a href="#banks">البنوك تجيب</a><a href="#street">نبض الشارع</a></div>
+   <div><h4>الإذاعة</h4><a href="#rights">حقوقك</a><a href="#impact">الأثر</a><a href="#partners">الشراكات</a><a href="#support">الداعمون</a></div>
+  </div>
+  <details>
+   <summary>للمطورين: نقاط الربط بالباك إند (API)</summary>
+   <pre>POST /api/tickets            إنشاء شكوى/استفسار → {ref, status}
+GET  /api/tickets/:ref       تتبّع (رقم مرجعي + رمز تحقق SMS)
+GET  /api/questions?cat=     لوحة البنوك تجيب
+POST /api/questions          سؤال عام (بعد الإشراف التحريري)
+POST /api/bank/answers       رد نقطة الاتصال (JWT + دور bank_agent)
+GET  /api/schedule           الجدول (يُدار من لوحة الإذاعة)
+POST /api/polls/:id/vote     تصويت (صوت واحد لكل رقم/جهاز)
+POST /api/street/audio       تسجيل صوتي ≤ 60 ث
+GET  /api/stream             رابط البث Icecast/HLS
+GET  /api/reports/monthly    تقارير مجمّعة ومجهّلة
+POST /api/partners/leads     طلبات الرعاية والشراكة
+— تعمل حالياً عبر طبقة Mock محلية داخل الصفحة.</pre>
+  </details>
+  <p class="demo" style="margin-top:22px">نسخة تجريبية للعرض على الجهات الداعمة — الأسئلة والردود والمؤشرات أمثلة توضيحية. © 2026 نبض إف إم</p>
+ </div>
+</footer>
+
+<div class="pbar">
+ <button class="knob" id="play2" aria-label="تشغيل"><svg width="20" height="20" viewBox="0 0 24 24" id="ico2"><path d="M7 4v16l13-8z"/></svg></button>
+ <div class="t"><b id="pbName">نبض إف إم</b><span id="pbSub">بث مباشر من عدن</span></div>
+ <canvas class="ecg2" id="ecg2" aria-hidden="true"></canvas>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('nabd.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('nabd.'+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ===== Live backend: used automatically when the page is served by the Nabd FM server ===== */
+const DEV=(()=>{let d=store.get('dev',null);if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('dev',d)}return d})();
+let LIVE=false,STREAM=null;
+const call=async(method,path,body,raw)=>{const r=await fetch(path,{method,headers:{'X-Device-Id':DEV,...(raw?{'Content-Type':raw.type||'audio/webm'}:body!==undefined?{'Content-Type':'application/json'}:{})},body:raw||(body!==undefined?JSON.stringify(body):undefined)});const d=await r.json().catch(()=>null);if(!r.ok)throw new Error(d&&d.error||'تعذر الاتصال بالخادم');return d};
+
+/* ===== Mock API — swap for fetch('/api/...') ===== */
+const API={
+ createTicket(d){const ref='NBD-26-'+(1100+Math.floor(Math.random()*8900));const all=store.get('tickets',{});all[ref]={...d,ref,at:Date.now(),stage:1};store.set('tickets',all);return ref},
+ getTicket(ref){if(ref==='NBD-26-1042')return{ref,cat:'المحافظ الإلكترونية',type:'شكوى',stage:3};return store.get('tickets',{})[ref]}
+};
+
+const SCHED=[
+ {s:8,e:10,n:'صباح عدن',seg:['معاملتك ببساطة','مصطلح على السريع','نشرة الخدمة','تجربة عميل','دليل الخدمة'],c:'افتتاح وخدمة موثّقة وشرح مالي مبسّط وتجربة عميل مجهّلة.',sp:'رعاية تعليمية · النشرة مستقلة',col:'#E8B04B'},
+ {s:10,e:11,n:'سوقنا',seg:['قبل ما تشتكي','قواعد الاتصال'],c:'مدفوعات التجار، وكيف تجهّز شكواك، وخصوصيتك.',sp:'رعاية عامة · لا رعاية لحالة',col:'#5B8DB8'},
+ {s:11,e:13,n:'صوتك مسموع',seg:['شكاوى مباشرة','تواصل مخوّل','خطوة متابعة'],c:'الخط المفتوح: شكاوى مباشرة وتواصل مع نقاط الاتصال المخوّلة.',sp:'بلا رعاية حصرية أو تدخل · بموافقة المتصل',col:'#FF5A5F'},
+ {s:13,e:14,n:'خلاصة الظهيرة',seg:['فلوسك بوعي'],c:'موجز وميزانية وادخار وتمويل ومكافحة الاحتيال.',sp:'رعاية تعليمية · لا إعلان داخل تحديث شكوى',col:'#3E7CB1'},
+ {s:14,e:15,n:'ضيف الخدمة',seg:['حوار مختص','البنوك تجيب','موجز'],c:'حوار مع مختص، وقراءة ردود البنوك على أسئلة الجمهور.',sp:'رعاية معلنة دون اختيار الإجابات',col:'#E8B04B'},
+ {s:15,e:16,n:'نشرة العصر',seg:['دكان عدن','أمان بمحفظتك'],c:'مستجدات ودفع التجار وحماية رقمية.',sp:'النشرة مستقلة · لا ترويج في نصائح الأمان',col:'#5B8DB8'},
+ {s:16,e:17,n:'من الميدان',seg:['نبض الشارع','استراحة ومعلومة'],c:'تقرير ميداني عن الوصول والجودة، وسؤال الأسبوع من الشارع.',sp:'دعم الإنتاج لا اختيار الشهادات',col:'#FF5A5F'},
+ {s:17,e:18,n:'بالبلدي',seg:['ملف اليوم'],c:'شرح مالي بلهجة محلية ومتابعة الحالات عبر القناة الرسمية.',sp:'لا رعاية مرتبطة بحالة أو نتيجة',col:'#3E7CB1'},
+ {s:18,e:20,n:'عيادة الخدمة',seg:['نشرة المساء','سؤال اليوم','أقوى ما سمعنا','حصاد بكرة'],c:'حوار مختص ومسابقة وموجز اليوم.',sp:'النشرة مستقلة · الرعاية معلنة · بلا بيانات شخصية',col:'#E8B04B'}
+];
+const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor((h%1)*60)).padStart(2,'0');
+const adenNow=()=>{const d=new Date();return (d.getUTCHours()+3)%24+d.getUTCMinutes()/60};
+const curProg=h=>SCHED.find(p=>h>=p.s&&h<p.e);
+
+/* radio scale */
+function buildScale(){const sc=$('#scale');sc.querySelectorAll('.tk,.hr,.pn').forEach(e=>e.remove());let sh='';
+for(let h=8;h<=20;h+=.5){const r=(h-8)/12*100;sh+=`<span class="tk${h%1?'':' h'}" style="right:${r}%"></span>`;if(h%2===0)sh+=`<span class="hr" style="right:${r}%">${h}</span>`}
+SCHED.forEach((p,i)=>{const r=((p.s+p.e)/2-8)/12*100;if(i%2===0||window.innerWidth>700)sh+=`<span class="pn" data-i="${i}" style="right:${r}%">${p.n.split(' ')[0]}</span>`});
+sc.insertAdjacentHTML('beforeend',sh)}
+buildScale();
+
+let sel=0;
+function tick(){
+ const h=adenNow(),c=curProg(h),nx=SCHED.find(p=>p.s>h)||SCHED[0];
+ $('#npTime').textContent=(c?'على الهواء · ':'خارج البث · ')+fmt(h)+' عدن';
+ $('#npName').textContent=c?c.n:'إعادة أفضل الحلقات';
+ $('#npDesc').textContent=c?c.c:'البث المباشر يبدأ 8:00 صباحاً — الآن إعادة على المنصات الرقمية.';
+ $('#needle').style.right=Math.min(100,Math.max(0,(h-8)/12*100))+'%';
+ $$('.scale .pn').forEach(e=>e.classList.toggle('on',c&&SCHED[+e.dataset.i]===c));
+ $('#lamp').classList.toggle('on',!!c);$('#onair').classList.toggle('on',!!c&&c.n==='صوتك مسموع');
+ $('#onair').textContent=c&&c.n==='صوتك مسموع'?'ON AIR · الخط مفتوح':'الخط يفتح 11:00';
+ $('#nxt').textContent='التالي: '+nx.n+' '+fmt(nx.s);
+ $('#pbName').textContent=c?c.n:'إعادة · نبض إف إم';
+ drawDial(h);
+}
+
+/* dial */
+const pol=(a,r)=>[200+r*Math.cos(a),200+r*Math.sin(a)];
+const ang=h=>((h-8)/12)*Math.PI*2-Math.PI/2;
+function arc(a0,a1,r){const[x0,y0]=pol(a0,r),[x1,y1]=pol(a1,r);return `M${x0} ${y0}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}`}
+function drawDial(h){
+ const c=curProg(h);let s='<circle cx="200" cy="200" r="190" fill="var(--navy)"/><circle cx="200" cy="200" r="104" fill="none" stroke="#24486f" stroke-width="1"/>';
+ for(let t=8;t<20;t+=.25){const[a,b]=[pol(ang(t),180),pol(ang(t),t%1?174:168)];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${t%1?'#2e5580':'#8fb0d1'}" stroke-width="${t%1?1:2}"/>`}
+ for(let t=8;t<20;t+=2){const p=pol(ang(t),152);s+=`<text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-family="Montserrat" font-size="12" font-weight="700" fill="#8fb0d1">${t}</text>`}
+ SCHED.forEach((p,i)=>{s+=`<path class="seg${i===sel?' sel':''}" data-i="${i}" d="${arc(ang(p.s)+.025,ang(p.e)-.025,125)}" fill="none" stroke="${p.col}" stroke-width="36" opacity="${c&&c!==p&&h>p.e?.45:1}" tabindex="0" role="button" aria-label="${p.n}"/>`});
+ if(h>=8&&h<20){const a=ang(h),e=pol(a,185),b=pol(a+Math.PI,20);s+=`<line x1="${b[0]}" y1="${b[1]}" x2="${e[0]}" y2="${e[1]}" stroke="#FF5A5F" stroke-width="4" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1]}" r="7" fill="#FF5A5F"/>`}
+ const sp=SCHED[sel];s+=`<circle cx="200" cy="200" r="78" fill="#FAF7F2"/><text x="200" y="190" text-anchor="middle" font-family="Noto Kufi Arabic" font-weight="900" font-size="20" fill="#0E2A47">${sp.n}</text><text x="200" y="218" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="14" fill="#FF5A5F">${fmt(sp.s)} – ${fmt(sp.e)}</text>`;
+ $('#dial').innerHTML=s;
+}
+function showProg(i){sel=(i+SCHED.length)%SCHED.length;const p=SCHED[sel],h=adenNow(),live=h>=p.s&&h<p.e;
+ $('#pd').innerHTML=`${live?'<span class="liveb">على الهواء الآن</span>':''}<div class="t">${fmt(p.s)} – ${fmt(p.e)}</div><h3>${p.n}</h3><p style="color:var(--mute);font-size:16px">${p.c}</p><div class="segs">${p.seg.map(x=>`<span>${x}</span>`).join('')}</div><div class="sp"><b>الرعاية</b>${p.sp}</div>`;
+ drawDial(h)}
+$('#dial').addEventListener('click',e=>{const s=e.target.closest('.seg');if(s)showProg(+s.dataset.i)});
+$('#dial').addEventListener('keydown',e=>{const s=e.target.closest('.seg');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showProg(+s.dataset.i)}});
+$('#pPrev').addEventListener('click',()=>showProg(sel-1));$('#pNext').addEventListener('click',()=>showProg(sel+1));
+{const c=curProg(adenNow());sel=c?SCHED.indexOf(c):0}
+showProg(sel);tick();setInterval(tick,30000);
+
+/* marquee */
+const MQ=['لا تشارك رمز التحقق مع أي أحد','احتفظ بالرقم المرجعي لكل شكوى','حوّل عبر الجهات المرخّصة فقط','اسأل عن الرسوم قبل أن توقّع','صوتك مسموع يومياً 11:00 – 13:00','كل ريال… له نبض'];
+const mh=MQ.map(m=>`<span>${m}</span>`).join('');$('#marq').innerHTML=mh+mh;
+
+/* ECG canvas */
+function beat(x){const p=x%260;if(p<120)return 0;if(p<130)return -(p-120)*.8;if(p<140)return -8+(p-130)*.8;if(p<150)return 10;if(p<158)return -(p-150)*9;if(p<168)return -72+(p-158)*10.5;if(p<176)return 33-(p-168)*4.6;if(p<200)return Math.sin((p-176)/24*Math.PI)*-14;return 0}
+function ecg(cv,amp,lw,glow){const ctx=cv.getContext('2d');let off=0;
+ const size=()=>{const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;ctx.setTransform(r,0,0,r,0,0)};
+ const ro=new ResizeObserver(size);ro.observe(cv);size();
+ const draw=()=>{const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(255,90,95,0)');g.addColorStop(.15,'#FF5A5F');g.addColorStop(1,'#FF5A5F');
+  ctx.strokeStyle=g;ctx.lineWidth=lw;ctx.lineJoin='round';if(glow){ctx.shadowColor='#FF5A5F';ctx.shadowBlur=14}
+  ctx.beginPath();for(let x=0;x<=W;x+=2){const y=H*.62+beat(x+off)*amp-(x/W)*(x/W)*H*(glow?.35:0);x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+  if(glow){const y=H*.62+beat(W+off)*amp-H*.35;ctx.fillStyle='#FF5A5F';ctx.beginPath();ctx.arc(W-6,y,6,0,7);ctx.fill()}
+  off+=glow?1.6:2.4;if(!RM)requestAnimationFrame(draw)};
+ draw()}
+ecg($('#ecg'),1,3,true);ecg($('#ecg2'),.28,2,false);
+
+/* audio */
+const mt=$('#meter');mt.innerHTML='<i></i>'.repeat(12);const mb=[...mt.children];
+let actx,gain,playing=false,raf,nodes=[];
+function jingle(){if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();gain=actx.createGain();gain.connect(actx.destination)}
+ gain.gain.value=$('#vol').value/100*.18;const N=[392,523.25,659.25,783.99,659.25,523.25],t0=actx.currentTime;nodes=[];
+ for(let k=0;k<8;k++){const st=t0+k*3.4;N.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,st+i*.42);g.gain.linearRampToValueAtTime(.9,st+i*.42+.04);g.gain.exponentialRampToValueAtTime(.001,st+i*.42+1.1);o.connect(g);g.connect(gain);o.start(st+i*.42);o.stop(st+i*.42+1.2);nodes.push(o)});
+  const pd=actx.createOscillator(),pg=actx.createGain();pd.type='triangle';pd.frequency.value=130.81;pg.gain.setValueAtTime(.0001,st);pg.gain.linearRampToValueAtTime(.35,st+.6);pg.gain.linearRampToValueAtTime(.0001,st+3.2);pd.connect(pg);pg.connect(gain);pd.start(st);pd.stop(st+3.3);nodes.push(pd)}}
+const anim=()=>{const t=performance.now()/1000;mb.forEach((b,i)=>b.style.height=Math.min(100,(25+60*Math.abs(Math.sin(t*4+i*.7))+Math.random()*15))+'%');raf=requestAnimationFrame(anim)};
+const ic=on=>on?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';
+function toggle(){playing=!playing;
+ try{if(STREAM){if(playing){STREAM.volume=$('#vol').value/100;STREAM.play().catch(()=>toast('تعذر تشغيل البث'))}else STREAM.pause()}else if(playing){jingle();actx.resume&&actx.resume()}else{nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[]}}catch(e){}
+ $('#ico1').innerHTML=ic(playing);$('#ico2').innerHTML=ic(playing);mt.classList.toggle('on',playing);$('#grille').classList.toggle('on',playing);
+ $('#pbSub').textContent=playing?'تستمع الآن · نغمة الهوية (تجريبي)':'بث مباشر من عدن';
+ if(playing&&!RM)anim();else{cancelAnimationFrame(raf);mb.forEach(b=>b.style.height='10%')}}
+$('#playBtn').addEventListener('click',toggle);$('#play2').addEventListener('click',toggle);
+$('#vol').addEventListener('input',e=>{if(gain)gain.gain.value=e.target.value/100*.18;if(STREAM)STREAM.volume=e.target.value/100});
+
+/* voice console */
+const LINES=[['خط 1','متصلة من المعلا · محافظ إلكترونية','على الهواء',0],['خط 2','متصل من لحج · حوالة متأخرة','بالانتظار',1],['خط 3','متصل من الشيخ عثمان · رسوم حساب','بالانتظار',1]];
+$('#lines').innerHTML=LINES.map(l=>`<div class="ln${l[3]?' wait':''}"><i></i><span><b>${l[0]}</b> · ${l[1]}</span><small>${l[2]}</small></div>`).join('');
+const ST=[['استلام الطلب','رقم مرجعي فوراً'],['مراجعة تحريرية','حذف أي بيانات حساسة'],['إحالة لنقطة الاتصال','للموظف المخوّل لدى الجهة'],['رد الجهة','رد رسمي موثّق'],['متابعة وإغلاق','على الهواء أو برسالة']];
+const flow=(s,el)=>el.innerHTML=ST.map((x,i)=>`<li class="${i<s?'done':i===s?'cur':''}"><span class="d">${i+1}</span><div><b>${x[0]}</b><small>${x[1]}</small></div></li>`).join('');
+flow(-1,$('#flow'));
+const TY=['شكوى','استفسار','اقتراح','بلاغ احتيال'];let ty=0;
+const rTy=()=>$('#types').innerHTML=TY.map((t,i)=>`<button type="button" role="radio" aria-checked="${i===ty}" class="${i===ty?'on':''}" data-i="${i}">${t}</button>`).join('');rTy();
+$('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ty=+b.dataset.i;rTy()}});
+$$('#voice [role=tab]').forEach(b=>b.addEventListener('click',()=>{$$('#voice [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('#voice [data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)}));
+$('#vForm').addEventListener('submit',e=>{e.preventDefault();const m=$('#fMsg').value.trim();
+ if(m.length<15)return $('#fErr').textContent='اكتب وصفاً لا يقل عن 15 حرفاً.';
+ if(/\d{12,}/.test(m.replace(/\s/g,'')))return $('#fErr').textContent='يبدو أنك كتبت رقم حساب أو بطاقة — احذفه حفاظاً على أمانك.';
+ if(!$('#fShare').checked)return $('#fErr').textContent='نحتاج موافقتك على مشاركة الطلب مع الجهة المعنية لمعالجته.';
+ const done=(ref,pin)=>{flow(1,$('#flow'));
+  $('#vForm').innerHTML=`<div class="ok"><b>وصل طلبك إلى الاستوديو.</b><br>رقمك المرجعي<br><span class="ticket">${esc(ref)}</span>${pin?`<br>الرمز السري للتتبّع<br><span class="ticket">${esc(pin)}</span>`:''}<br>احتفظ بهما — لن نعرض الرمز مرة أخرى.</div>`;
+  toast('تم الإرسال · '+ref)};
+ if(!LIVE)return done(API.createTicket({type:TY[ty],cat:$('#fCat').value,gov:$('#fGov').value,air:$('#fAir').checked}),'');
+ const btn=e.submitter;if(btn)btn.disabled=true;$('#fErr').textContent='';
+ call('POST','/api/tickets',{type:TY[ty],category:$('#fCat').value,governorate:$('#fGov').value,bankText:$('#fBank').value.trim()||undefined,message:m,phone:$('#fPhone').value.trim()||undefined,channel:$('#fCh').value,consentAir:$('#fAir').checked,consentShare:true})
+  .then(d=>done(d.ref,d.pin)).catch(err=>{$('#fErr').textContent=err.message;if(btn)btn.disabled=false})});
+$('#tkGo').addEventListener('click',async()=>{const r=$('#tkIn').value.trim().toUpperCase();let t;
+ if(LIVE){try{t=await call('POST','/api/tickets/track',{ref:r,pin:$('#tkPin').value.trim()});t.cat=t.category;const last=t.events[t.events.length-1];t.last=last&&last.note}catch(e){t=null}}else t=API.getTicket(r);
+ if(!t){$('#tkOut').innerHTML='<p class="err" style="margin-top:12px">لم نجد طلباً بهذا الرقم.</p>';return}
+ $('#tkOut').innerHTML=`<p style="margin-top:16px"><span class="ticket" style="font-size:20px">${esc(t.ref)}</span><br>${esc(t.type)} · ${esc(t.cat)}</p>${t.last?`<p class="demo" style="color:#c6d2de">آخر تحديث: ${esc(t.last)}</p>`:''}<ol class="flow" id="tkFlow"></ol>`;flow(t.stage,$('#tkFlow'))});
+
+/* banks */
+let QS=store.get('qs2',null)||[
+ {id:3,cat:'الاحتيال',q:'وصلتني رسالة باسم البنك تطلب رمز التحقق لتحديث البطاقة، ماذا أفعل؟',to:'كل البنوك',a:'لا يطلب أي بنك رمز التحقق أو الرقم السري عبر رسالة أو اتصال. لا تضغط الرابط، احذف الرسالة، وأبلغ مركز الاتصال الرسمي فوراً.',by:'رد مشترك من البنوك المشاركة',hrs:4,v:311},
+ {id:1,cat:'المحافظ',q:'هل يحق للمحفظة خصم رسوم عند سحب حوالة واردة من الخارج؟',to:'محفظة مشاركة (د)',a:'تُعلن الرسوم في جدول الرسوم قبل تنفيذ العملية، ولا يجوز خصم رسم غير معلن. استلام الحوالة في المحفظة مجاني، ورسم السحب النقدي يظهر لك قبل التأكيد.',by:'نقطة الاتصال المخوّلة',hrs:18,v:142},
+ {id:2,cat:'الحسابات',q:'جُمّد حسابي لأن وثيقة الهوية منتهية، كيف أعيد تفعيله؟',to:'بنك مشارك (أ)',a:'بتحديث بيانات «اعرف عميلك» في أي فرع أو عبر التطبيق بوثيقة سارية، ويتم خلال يوم عمل دون رسوم.',by:'إدارة تجربة العملاء',hrs:26,v:97},
+ {id:5,cat:'التمويل',q:'هل توجد تمويلات صغيرة للنساء بدون ضامن؟',to:'كل البنوك',a:null,v:76},
+ {id:6,cat:'الحوالات',q:'ما الفرق بين الحوالة عبر البنك وعبر شركة الصرافة من حيث الأمان؟',to:'بنك مشارك (ج)',a:'كلاهما آمن إذا كانت الجهة مرخّصة من البنك المركزي. تحقق من الترخيص، واحتفظ بإيصال برقم مرجعي واسم المستفيد كاملاً.',by:'نقطة الاتصال المخوّلة',hrs:41,v:64},
+ {id:4,cat:'الصراف',q:'سحبت من الصراف ولم تخرج النقود لكن المبلغ خُصم، كم يستغرق الاسترداد؟',to:'بنك مشارك (ب)',a:null,v:58}
+];
+const CATS=['الكل','الاحتيال','المحافظ','الحسابات','الحوالات','الصراف','التمويل'];let qc='الكل';const voted=new Set(store.get('voted2',[]));
+function rQ(){
+ $('#qf').innerHTML=CATS.map(c=>`<button class="${c===qc?'on':''}" data-c="${c}">${c}</button>`).join('');
+ $('#thread').innerHTML=QS.filter(q=>qc==='الكل'||q.cat===qc).map(q=>`<div class="conv"><div class="bub q"><div class="who">مستمع · ${esc(q.cat)} · إلى ${esc(q.to)}</div>${esc(q.q)}</div>${q.a?`<div class="bub a"><div class="who"><span class="badge">✓</span><b>ردّ رسمي</b>${esc(q.by)} · خلال ${q.hrs} ساعة</div>${esc(q.a)}</div>`:`<div class="bub p">بانتظار رد نقطة الاتصال… سيُقرأ في «ضيف الخدمة»</div>`}<div class="cfoot"><button class="up${voted.has(q.id)?' on':''}" data-id="${q.id}">مفيد · ${q.v}</button></div></div>`).join('')||'<p class="demo">لا أسئلة في هذا التصنيف بعد.</p>';
+ if(!LIVE){$('#kQ').textContent=QS.length+212;$('#kA').textContent=Math.round(QS.filter(q=>q.a).length/QS.length*100)+'%';}
+ const pend=QS.filter(q=>!q.a);
+ $('#portal').innerHTML=pend.length?`<label>سؤال معلّق<select id="pSel">${pend.map(q=>`<option value="${q.id}">${esc(q.q.slice(0,70))}</option>`).join('')}</select></label><label>الرد الرسمي<textarea id="pAns" rows="3" placeholder="رد عام وواضح دون بيانات عملاء…"></textarea></label><button class="btn gold" id="pGo">اعتماد ونشر</button>`:'<p>لا توجد أسئلة معلّقة.</p>';
+ if(LIVE)$('#portal').innerHTML='<p style="margin:0">ردود البنوك تتم من <a href="/admin.html" style="color:var(--gold)">لوحة الموظفين</a> بعد تسجيل الدخول بحساب نقطة الاتصال.</p>';
+ const g=!LIVE&&$('#pGo');if(g)g.addEventListener('click',()=>{const id=+$('#pSel').value,a=$('#pAns').value.trim();if(a.length<10)return toast('اكتب رداً أوضح');const q=QS.find(x=>x.id===id);Object.assign(q,{a,by:'نقطة الاتصال المخوّلة',hrs:1});store.set('qs2',QS);rQ();toast('نُشر الرد')})}
+rQ();
+$('#qf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qc=b.dataset.c;rQ()}});
+$('#thread').addEventListener('click',e=>{const b=e.target.closest('.up');if(!b)return;const id=+b.dataset.id,q=QS.find(x=>x.id===id);
+ if(LIVE){call('POST',`/api/questions/${id}/vote`).then(d=>{q.v=d.votes;d.voted?voted.add(id):voted.delete(id);store.set('voted2',[...voted]);rQ()}).catch(err=>toast(err.message));return}voted.has(id)?(voted.delete(id),q.v--):(voted.add(id),q.v++);store.set('voted2',[...voted]);store.set('qs2',QS);rQ()});
+$('#askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#aQ').value.trim();if(q.length<10)return toast('اكتب سؤالاً أوضح');
+ if(LIVE){call('POST','/api/questions',{question:q,category:qc==='الكل'?'أخرى':qc}).then(()=>{$('#aQ').value='';toast('وصل سؤالك — يُنشر بعد المراجعة التحريرية')}).catch(err=>toast(err.message));return}QS.unshift({id:Date.now(),cat:'الحسابات',q,to:'كل البنوك',a:null,v:1});store.set('qs2',QS);$('#aQ').value='';qc='الكل';rQ();toast('نُشر سؤالك بعد المراجعة (محاكاة)')});
+
+/* poll */
+const PO=[['لا أثق بأمانها',412],['لا أعرف طريقة الاستخدام',318],['الرسوم غير واضحة',276],['التجار لا يقبلونها',203],['أستخدمها فعلاً',341]];let mv=store.get('vote',null);
+function rP(){const tot=PO.reduce((s,p)=>s+p[1],0)+(mv!==null?1:0);
+ $('#poll').innerHTML=PO.map((p,i)=>{const pc=Math.round((p[1]+(mv===i?1:0))/tot*100);return `<button class="opt${mv===i?' mine':''}" data-i="${i}"><span class="lb">${p[0]}</span><span class="pc">${mv!==null?pc+'%':''}</span><span class="led"><i style="width:${mv!==null?Math.min(100,pc*2):0}%"></i></span></button>`}).join('');
+ $('#pollN').textContent=mv!==null?`${tot.toLocaleString('en')} صوتاً${LIVE?'':' · نتائج توضيحية'}`:'اضغط إجابتك لترى النتائج'}
+let POLL=null;
+const loadPoll=async()=>{const p=await call('GET','/api/polls/active');if(!p)return;POLL=p;$('#poll').closest('.pollbox').querySelector('h3').textContent=p.question;PO.length=0;p.options.forEach((o,i)=>PO.push([o,p.counts[i]-(p.myVote===i?1:0)]));mv=p.myVote;rP()};
+rP();$('#poll').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;mv=+b.dataset.i;
+ if(LIVE&&POLL){call('POST',`/api/polls/${POLL.id}/vote`,{option:mv}).then(loadPoll).catch(err=>toast(err.message));return}
+ store.set('vote',mv);rP()});
+let SAY=store.get('say',null)||[['أتمنى البنوك تشرح الرسوم قبل ما نفتح الحساب','عدن · المعلا'],['المحفظة سهّلت عليّ استلام حوالة ابني من السعودية','لحج'],['نحتاج نقاط سحب أكثر في الأرياف','أبين'],['تعلمت ما أعطي الرمز لأي أحد','عدن · الشيخ عثمان']];
+const rS=()=>$('#wall').innerHTML=SAY.map(s=>`<div class="say">${esc(s[0])}<small>${esc(s[1])}</small></div>`).join('');rS();
+$('#sayForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#sayIn').value.trim();if(!v)return;
+ if(LIVE){call('POST','/api/opinions',{body:v}).then(()=>{$('#sayIn').value='';toast('شكراً! يظهر رأيك بعد المراجعة')}).catch(err=>toast(err.message));return}SAY.unshift([v,'أنت · الآن']);store.set('say',SAY.slice(0,30));$('#sayIn').value='';rS()});
+$('#audIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ if(LIVE){if(f.size>3*1024*1024)return toast('الحد الأقصى 3 ميغابايت');call('POST','/api/opinions/audio',undefined,f).then(()=>toast('وصل تسجيلك للمراجعة التحريرية')).catch(err=>toast(err.message))}$('#drop').innerHTML=`<audio controls src="${URL.createObjectURL(f)}" style="width:100%"></audio>`;toast('تسجيلك جاهز للمراجعة التحريرية')});
+
+/* rights */
+const R=[['حق المعرفة والإفصاح','الرسوم والعمولات وشروط المنتج مكتوبة وبلغة واضحة قبل التوقيع.','M4 6h16M4 12h16M4 18h10'],['حق المعاملة العادلة','لا تمييز بسبب الجنس أو المنطقة أو التعليم، ولا ضغط لبيع ما لا تحتاجه.','M12 3v18M5 8l7-5 7 5M3 14h6l-3-6zM15 14h6l-3-6z'],['حق تقديم الشكوى','آلية مجانية واضحة برقم مرجعي ومدة رد معلنة، مع حق التصعيد.','M4 4h16v12H8l-4 4z'],['حق حماية بياناتك','بياناتك سرية ولا تُشارك إلا بموافقتك أو بنص القانون.','M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z'],['حق الأمان الرقمي','أن تُعرّف بمخاطر المعاملات الرقمية وطرق حماية حسابك ومحفظتك.','M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z'],['حق التثقيف المالي','توعية مستمرة بالمزايا والمخاطر عبر قنوات متعددة وبلغة بسيطة.','M3 7l9-4 9 4-9 4zM7 9v5c0 2 2.5 3 5 3s5-1 5-3V9']];
+$('#rgrid').innerHTML=R.map(r=>`<div class="rt"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FF5A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${r[2]}"/></svg><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+
+/* budget donut */
+function bud(){const inc=Math.max(0,+$('#bInc').value||0),fam=Math.max(1,+$('#bFam').value||1);
+ const P=[['أساسيات',.6,'#0E2A47'],['التزامات',.25,'#E8B04B'],['ادخار وطوارئ',.15,'#FF5A5F']];let acc=0;
+ $('#donut').innerHTML=P.map(p=>{const s=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${p[2]}" stroke-width="6" stroke-dasharray="${p[1]*100} ${100-p[1]*100}" stroke-dashoffset="${25-acc}"/>`;acc+=p[1]*100;return s}).join('')+`<text x="21" y="23" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="5" fill="currentColor">${fam} أفراد</text>`;
+ $('#bLeg').innerHTML=P.map(p=>`<div><span><i style="background:${p[2]}"></i>${p[0]}</span><b>${Math.round(inc*p[1]).toLocaleString('en')}</b></div>`).join('')+`<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>للفرد من الأساسيات</span><b>${Math.round(inc*.6/fam).toLocaleString('en')}</b></div><div><span>طوارئ بعد 6 أشهر</span><b style="color:var(--coral)">${Math.round(inc*.9).toLocaleString('en')}</b></div>`}
+bud();['#bInc','#bFam'].forEach(s=>$(s).addEventListener('input',bud));
+
+/* fraud */
+const FQ=[['+967 77x xxx 120','عزيزي العميل، تم إيقاف بطاقتك. لإعادة التفعيل أرسل رمز التحقق الذي سيصلك الآن إلى هذا الرقم.',0,'لا يطلب أي بنك رمز التحقق إطلاقاً.'],['المحفظة','تم إيداع 50,000 ريال في محفظتك من مرسل معروف لديك. الرصيد يظهر في التطبيق.',1,'لا تطلب منك فعل شيء. تحقق دائماً من الرصيد داخل التطبيق.'],['+966 5x xxx 004','مبروك! ربحت 5 ملايين ريال من البنك. ادفع رسوم استلام 20,000 عبر هذا الرابط.',0,'الجوائز الحقيقية لا تتطلب رسوماً مسبقة.'],['رقم مجهول','أنا موظف البنك، حوّلت لك مبلغاً بالخطأ، أعده لرقمي الخاص فوراً.',0,'تحقق من رصيدك، وأي استرجاع يتم عبر البنك فقط.'],['البنك','تذكير: موعد قسط التمويل بعد 3 أيام. للاستفسار اتصل بالرقم المطبوع على عقدك.',1,'تحيلك للرقم الرسمي لديك ولا تطلب بيانات.']];
+let fi=0,fs=0,fn=0,fd=false;const sF=()=>{$('#fqFrom').textContent=FQ[fi][0];$('#fqMsg').textContent=FQ[fi][1];$('#fqRes').textContent='';fd=false};sF();
+$$('.qb .btn').forEach(b=>b.addEventListener('click',()=>{if(fd)return;fd=true;fn++;const ok=+b.dataset.a===FQ[fi][2];if(ok)fs++;$('#fqRes').innerHTML=`<b style="color:${ok?'#1a7f4b':'#FF5A5F'}">${ok?'أحسنت!':'انتبه!'}</b> ${FQ[fi][2]?'رسالة حقيقية غالباً: ':'احتيال: '}${FQ[fi][3]}`;$('#fqScore').textContent=fs+'/'+fn}));
+$('#fqNext').addEventListener('click',()=>{fi=(fi+1)%FQ.length;sF()});
+
+/* glossary */
+const GL=[['الشمول المالي','وصول كل الأفراد والمشاريع إلى خدمات مالية مناسبة وآمنة وبتكلفة معقولة.'],['المحفظة الإلكترونية','حساب على الهاتف لحفظ المال وتحويله والدفع، تصدره جهة مرخّصة.'],['رمز التحقق (OTP)','رقم مؤقت لتأكيد العملية؛ لا يُعطى لأحد حتى موظف البنك.'],['اعرف عميلك (KYC)','إجراءات تحقق من هويتك لحمايتك ومنع غسل الأموال.'],['الحساب الخامل','حساب بلا حركة لفترة طويلة؛ اسأل عن شروطه ورسومه.'],['المرابحة','تمويل إسلامي يشتري فيه البنك السلعة ويبيعها لك بربح معلوم وأقساط.'],['الحوالة','نقل مبلغ عبر جهة مرخّصة برقم مرجعي.'],['جدول الرسوم','قائمة معلنة بكل رسوم الخدمات، اطّلع عليها قبل التعاقد.'],['التصيّد الاحتيالي','رسالة أو رابط مزيّف يحاول سرقة بياناتك.'],['التمويل الأصغر','تمويلات صغيرة للمشاريع الصغيرة والأسر المنتجة.'],['نقطة البيع (POS)','جهاز لدى التاجر للدفع بالبطاقة أو المحفظة.'],['الرقم المرجعي','يثبت شكواك أو عمليتك؛ احتفظ به دائماً.']];
+const rG=()=>{const q=$('#glIn').value.trim();$('#glList').innerHTML=GL.filter(g=>!q||g[0].includes(q)||g[1].includes(q)).map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')||'<dd>لا نتائج — أرسل المصطلح ليُشرح على الهواء.</dd>'};rG();$('#glIn').addEventListener('input',rG);
+
+/* programs carousel */
+const PG=[['صوتها مالي','الثلاثاء 13:30','تثقيف مالي للنساء: الادخار الجماعي والمحفظة والتمويل الأصغر، بأصوات رائدات أعمال.','SDG 5 · 8','#FF5A5F'],['حوالتك أمانة','السبت 10:30','الحوالات من الخارج عبر القنوات المرخّصة، والرسوم، وحقوق المستفيد.','SDG 10 · 16','#3E7CB1'],['مكشوف','يومياً 15:45','تنبيه قصير بأحدث أساليب الاحتيال المرصودة بالتنسيق مع البنوك.','SDG 16','#0E2A47'],['سؤال للمركزي','أول أحد · 17:00','ضيف من إدارة حماية العملاء بالبنك المركزي يجيب عن أسئلة الجمهور.','SDG 16','#E8B04B'],['مشروعي الصغير','الأربعاء 16:30','الحساب التجاري والدفع الرقمي والدفاتر البسيطة لأصحاب المشاريع.','SDG 8','#3E7CB1'],['محفظتي في القرية','الخميس 10:30','المحفظة خطوة بخطوة بلهجات المحافظات، موجّه للريف.','SDG 1 · 10','#FF5A5F'],['شبابنا يدّخر','الجمعة 18:30','مسابقة ومحتوى للطلاب عن الميزانية والادخار وأول حساب.','SDG 4 · 8','#E8B04B'],['حلال وواضح','الأحد 14:30','الصيرفة الإسلامية مبسّطة وكيف تقارن بين العروض.','SDG 10','#0E2A47']];
+$('#car').innerHTML=PG.map(p=>`<div class="tape" style="--c:${p[4]}"><div class="lbl"><small>${p[1]}</small><h4>${p[0]}</h4></div><div class="reels"><i></i><i></i></div><p>${p[2]}</p><span class="sdg">${p[3]}</span></div>`).join('');
+const car=$('#car'),stp=d=>{const w=car.firstElementChild.offsetWidth+18;car.scrollBy({left:d*w,behavior:'smooth'})};
+$('#cNext').addEventListener('click',()=>stp(-1));$('#cPrev').addEventListener('click',()=>stp(1));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')stp(-1);if(e.key==='ArrowRight')stp(1)});
+const DY=[['مارس','أسبوع المال العالمي','للأطفال والشباب'],['15','مارس','اليوم العالمي لحقوق المستهلك'],['27','أبريل','اليوم العربي للشمول المالي'],['27','يونيو','يوم المشروعات الصغيرة والمتوسطة'],['31','أكتوبر','اليوم العالمي للادخار'],['4','ديسمبر','اليوم الدولي للمصارف']];
+$('#days').innerHTML=DY.map(d=>`<div><b>${d[0]}</b><small>${d[1]}</small><span>${d[2]}</span></div>`).join('');
+
+/* targets */
+const TG=[['مستمعون أسبوعياً','100 ألف',72],['شكاوى واستفسارات مُحالة','6,000',58],['أسئلة عامة مُجابة','1,200',46],['نسبة النساء بين المتفاعلين','40%',40],['مشاركون من خارج عدن','35%',35],['حلقات توعوية منتجة','2,800',84]];
+$('#targets').innerHTML=TG.map(t=>`<div class="r"><span>${t[0]}</span><b>${t[1]}</b><div class="bar"><i style="width:${t[2]}%"></i></div></div>`).join('');
+
+/* packages + modal */
+const PK=[['العضو الداعم','16','تعريف أسبوعي · بطاقة معلومات بعد التدقيق','12 شهراً · مبلغ شهري مقطوع'],['راعي برنامج','30','فقرة أسبوعية · منشوران رقميان · تقرير شهري','12 شهراً · مبلغ شهري مقطوع'],['الشريك السنوي للشمول المالي','60','برنامج تثقيفي أسبوعي · تعريفان يومياً · 4 منشورات وتقرير','12 شهراً · مبلغ شهري مقطوع'],['راعي حملة توعوية','24','4 حلقات قصيرة · مواد رقمية لموضوع واحد','4 أسابيع · قابلة للتجديد']];
+$('#pk').innerHTML=PK.map((p,i)=>`<div class="pkg${i===2?' top':''}"><h3>${p[0]}</h3><div class="n">${p[1]}</div><div class="u">${i===3?'إعلاناً للحملة':'إعلاناً شهرياً حتى'}</div><ul>${p[2].split(' · ').map(x=>`<li>${x}</li>`).join('')}<li>${p[3]}</li></ul><button class="btn${i===2?' gold':' navy'}" data-mdl="${p[0]}">اطلب الباقة</button></div>`).join('');
+$('#mPk').innerHTML=[...PK.map(p=>p[0]),'دعم مؤسسي / منحة','شراكة تنظيمية'].map(x=>`<option>${x}</option>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mdl]');if(!b)return;const k=b.dataset.mdl;
+ $('#mdlT').textContent=k==='undp'?'طلب اجتماع — برنامج الأمم المتحدة الإنمائي':k==='cby'?'طلب اجتماع — البنك المركزي اليمني':'طلب باقة: '+k;
+ $('#mPk').value=k==='undp'?'دعم مؤسسي / منحة':k==='cby'?'شراكة تنظيمية':k;$('#mOut').innerHTML='';$('#mdl').classList.add('on');$('#mOrg').focus()});
+const cM=()=>$('#mdl').classList.remove('on');$('#mX').addEventListener('click',cM);$('#mdl').addEventListener('click',e=>{if(e.target.id==='mdl')cM()});document.addEventListener('keydown',e=>{if(e.key==='Escape')cM()});
+$('#mdlF').addEventListener('submit',e=>{e.preventDefault();
+ if(LIVE){call('POST','/api/leads',{org:$('#mOrg').value,contactName:$('#mName').value,contact:$('#mCt').value,package:$('#mPk').value}).then(()=>$('#mOut').innerHTML='<div class="ok2">تم تسجيل طلبكم — يتواصل فريق الشراكات خلال يومي عمل.</div>').catch(err=>$('#mOut').innerHTML=`<p style="color:var(--coral)">${esc(err.message)}</p>`);return}const l=store.get('leads',[]);l.push({org:$('#mOrg').value,pk:$('#mPk').value,at:Date.now()});store.set('leads',l);$('#mOut').innerHTML='<div class="ok2">تم تسجيل طلبكم (محاكاة) — يتواصل فريق الشراكات خلال يومي عمل.</div>'});
+
+(async()=>{
+ try{const h=await call('GET','/api/health');if(!h||!h.ok)return}catch(e){return}
+ LIVE=true;document.documentElement.dataset.live='1';
+ const jobs=[
+  call('GET','/api/schedule').then(rows=>{if(!rows.length)return;SCHED.length=0;rows.forEach(p=>SCHED.push({s:p.start,e:p.end,n:p.name,seg:p.segments,c:p.description,sp:p.sponsorNote,col:p.color}));buildScale();const c=curProg(adenNow());showProg(c?SCHED.indexOf(c):0);tick()}),
+  call('GET','/api/questions').then(rows=>{QS=rows.map(x=>({id:x.id,cat:x.category,q:x.question,to:x.to,v:x.votes,a:x.answer&&x.answer.body,by:x.answer&&x.answer.by,hrs:x.answer&&x.answer.hours}));rQ()}),
+  call('GET','/api/stats').then(st=>{$('#kQ').textContent=st.questionsThisMonth;$('#kA').textContent=st.answerRate+'%'}),
+  loadPoll(),
+  call('GET','/api/opinions').then(rows=>{SAY=rows.map(o=>[o.body,o.place||'مستمع']);rS()}),
+  call('GET','/api/stream').then(st=>{if(st.url){STREAM=new Audio(st.url);STREAM.preload='none';$$('.rnote').forEach(n=>n.textContent='بث مباشر من عدن على FM والمنصات الرقمية.')}})
+ ];
+ await Promise.allSettled(jobs);
+ $$('#banks p.demo').forEach(n=>n.remove());
+})();
+}
+</script>
+</body>
+</html>
